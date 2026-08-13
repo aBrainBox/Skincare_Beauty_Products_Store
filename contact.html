@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glowly | Skin Consultation</title>
+  <meta name="description" content="Get a free personalized skin consultation from the Glowly experts.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  
+  <style>
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      min-height: 100vh;
+    }
+    
+    .contact-info {
+      flex: 1 1 40%;
+      background: var(--bg-secondary);
+      padding: 120px var(--space-6) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    
+    .contact-form-container {
+      flex: 1 1 60%;
+      padding: 120px var(--space-6) var(--space-6);
+      background: var(--bg-primary);
+    }
+    
+    .contact-details {
+      margin-top: var(--space-5);
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+      font-size: 1.1rem;
+    }
+    
+    .contact-item i {
+      font-size: 1.5rem;
+      color: var(--color-accent);
+    }
+    
+    .map-placeholder {
+      width: 100%;
+      height: 250px;
+      background: var(--bg-card);
+      border-radius: var(--radius-soft);
+      margin-top: var(--space-5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-color);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+    }
+    
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+    }
+    
+    .social-links a:hover {
+      background: var(--color-accent);
+      color: #fff;
+    }
+    
+    /* Form Styles */
+    .form-success-msg {
+      display: none;
+      padding: var(--space-3);
+      background: rgba(25, 135, 84, 0.1);
+      border: 1px solid #198754;
+      color: #198754;
+      border-radius: 8px;
+      margin-bottom: var(--space-4);
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .form-success-msg.show {
+      display: flex;
+    }
+    
+    @media (max-width: 768px) {
+      .contact-info, .contact-form-container {
+        padding: 100px var(--space-4) var(--space-6);
+      }
+    }
+    
+    @media (max-width: 360px) {
+      .contact-info, .contact-form-container {
+        padding: 80px var(--space-2) var(--space-4);
+      }
+      .contact-wrapper {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">Glowly.</a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="home2.html" class="nav-link">Home 2</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn theme-toggle" aria-label="Toggle Theme"><i class="ph ph-moon"></i></button>
+          <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+          <a href="login.html" class="btn btn-outline" style="padding: 8px 20px;">Login</a>
+        </div>
+        <button class="hamburger" aria-label="Open Menu"><i class="ph ph-list"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- DRAWER -->
+  <div class="drawer-overlay"></div>
+  <div class="drawer">
+    <div class="drawer-header">
+      <div class="logo">Glowly.</div>
+      <button class="drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="drawer-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="home2.html" class="nav-link">Home 2</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+    </div>
+    <div class="drawer-actions">
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" aria-label="Toggle Theme"><i class="ph ph-moon"></i></button>
+        <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+      </div>
+      <a href="login.html" class="btn btn-outline">Login</a>
+    </div>
+  </div>
+
+  <main>
+    <div class="contact-wrapper">
+      
+      <!-- CONTACT INFO -->
+      <div class="contact-info animate-on-scroll">
+        <div>
+          <h2>Get in Touch</h2>
+          <p class="lead">Whether you need help building a routine or have a question about an order, our experts are here.</p>
+          
+          <div class="contact-details">
+            <div class="contact-item">
+              <i class="ph ph-envelope"></i>
+              <span>hello@glowly.com</span>
+            </div>
+            <div class="contact-item">
+              <i class="ph ph-phone"></i>
+              <span>+1 (800) 123-4567</span>
+            </div>
+            <div class="contact-item">
+              <i class="ph ph-map-pin"></i>
+              <span>123 Skincare Ave, Glow City, GC 10001</span>
+            </div>
+          </div>
+          
+          <div class="map-placeholder">
+            <span>[ Google Maps Iframe Placeholder ]</span>
+          </div>
+        </div>
+        
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" aria-label="TikTok"><i class="ph ph-tiktok-logo"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+        </div>
+      </div>
+      
+      <!-- CONSULTATION FORM -->
+      <div class="contact-form-container animate-on-scroll delay-1">
+        <h2>Skin Consultation</h2>
+        <p class="text-muted" style="margin-bottom: var(--space-4);">Fill out the form below and we'll get back to you with personalized recommendations.</p>
+        
+        <div class="form-success-msg" id="successMsg">
+          <i class="ph ph-check-circle" style="font-size: 1.5rem;"></i>
+          <span>Thank you! Your consultation request has been sent successfully.</span>
+        </div>
+        
+        <form id="consultationForm" action="https://formspree.io/f/placeholder" method="POST" novalidate>
+          
+          <div class="form-group" id="groupName">
+            <label class="form-label" for="name">Full Name *</label>
+            <input type="text" id="name" name="name" class="form-control" placeholder="Jane Doe">
+            <div class="error-message">Please enter your name.</div>
+          </div>
+          
+          <div class="form-group" id="groupEmail">
+            <label class="form-label" for="email">Email Address *</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="jane@example.com">
+            <div class="error-message">Please enter a valid email address.</div>
+          </div>
+          
+          <div class="form-group" id="groupSkinType">
+            <label class="form-label" for="skinType">Skin Type *</label>
+            <select id="skinType" name="skinType" class="form-control">
+              <option value="" disabled selected>Select your skin type</option>
+              <option value="oily">Oily</option>
+              <option value="dry">Dry</option>
+              <option value="combination">Combination</option>
+              <option value="sensitive">Sensitive</option>
+              <option value="normal">Normal</option>
+            </select>
+            <div class="error-message">Please select your skin type.</div>
+          </div>
+          
+          <div class="form-group" id="groupConcern">
+            <label class="form-label" for="concern">Primary Concern</label>
+            <input type="text" id="concern" name="concern" class="form-control" placeholder="e.g., Redness, Dryness, Breakouts">
+          </div>
+          
+          <div class="form-group" id="groupMessage">
+            <label class="form-label" for="message">Tell us more about your current routine *</label>
+            <textarea id="message" name="message" class="form-control" rows="5" placeholder="What products are you currently using?"></textarea>
+            <div class="error-message">Please provide some details about your routine.</div>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-2);">Submit Consultation Request</button>
+        </form>
+      </div>
+      
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo" style="margin-bottom: var(--space-2); display: inline-block;">Glowly.</a>
+          <p class="text-muted" style="max-width: 300px;">Soft, safe, and transparent skincare designed to bring out your natural, radiant glow.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <div class="footer-links">
+            <a href="products.html">All Products</a>
+            <a href="products.html">Cleansers</a>
+            <a href="products.html">Serums</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Discover</h4>
+          <div class="footer-links">
+            <a href="about.html">Our Story</a>
+            <a href="blog.html">The Glow Blog</a>
+            <a href="contact.html">Skin Consultation</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <div class="footer-links">
+            <a href="#">Instagram</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Glowly. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Form Validation Script
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('consultationForm');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const skinTypeInput = document.getElementById('skinType');
+      const messageInput = document.getElementById('message');
+      const successMsg = document.getElementById('successMsg');
+      
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        let isValid = true;
+        
+        // Reset errors
+        document.querySelectorAll('.form-group').forEach(group => group.classList.remove('invalid'));
+        document.querySelectorAll('.form-control').forEach(ctrl => {
+          ctrl.classList.remove('form-error');
+          ctrl.classList.remove('form-success');
+        });
+        
+        // Validate Name
+        if (!nameInput.value.trim()) {
+          document.getElementById('groupName').classList.add('invalid');
+          nameInput.classList.add('form-error');
+          isValid = false;
+        } else {
+          nameInput.classList.add('form-success');
+        }
+        
+        // Validate Email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailInput.value.trim())) {
+          document.getElementById('groupEmail').classList.add('invalid');
+          emailInput.classList.add('form-error');
+          isValid = false;
+        } else {
+          emailInput.classList.add('form-success');
+        }
+        
+        // Validate Skin Type
+        if (!skinTypeInput.value) {
+          document.getElementById('groupSkinType').classList.add('invalid');
+          skinTypeInput.classList.add('form-error');
+          isValid = false;
+        } else {
+          skinTypeInput.classList.add('form-success');
+        }
+        
+        // Validate Message
+        if (!messageInput.value.trim()) {
+          document.getElementById('groupMessage').classList.add('invalid');
+          messageInput.classList.add('form-error');
+          isValid = false;
+        } else {
+          messageInput.classList.add('form-success');
+        }
+        
+        if (isValid) {
+          // Simulate form submission
+          form.style.display = 'none';
+          successMsg.classList.add('show');
+        }
+      });
+      
+      // Remove error on input
+      const inputs = [nameInput, emailInput, skinTypeInput, messageInput];
+      inputs.forEach(input => {
+        input.addEventListener('input', () => {
+          input.parentElement.classList.remove('invalid');
+          input.classList.remove('form-error');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,1 +1,765 @@
-nsgre
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glowly | Skincare &amp; Beauty Products Store</title>
+  <meta name="description" content="Glowly is a premium skincare & beauty products store focusing on soft, radiant, and skin-first ingredients.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+
+  <style>
+    /* =====================================================
+      HOME PAGE
+    ===================================================== */
+    .hero-home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: calc(76px + var(--space-6)) 0 var(--space-8);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: var(--space-6);
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content h1 { margin-bottom: var(--space-3); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .trust-item i { color: var(--color-accent); font-size: 1.2rem; }
+
+    /* Hero visual */
+    .hero-visual { position: relative; }
+
+    .hero-frame {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      box-shadow: var(--shadow-lift);
+      border: 1px solid var(--border-color);
+    }
+
+    .hero-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+    .hero-chip {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-soft);
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-hover);
+      font-size: 0.85rem;
+    }
+
+    .hero-chip strong { display: block; font-weight: 600; color: var(--text-main); }
+    .hero-chip span { color: var(--text-muted); font-size: 0.78rem; }
+
+    .hero-chip i {
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      font-size: 1.2rem;
+    }
+
+    .chip-top { top: 8%; inset-inline-start: -6%; }
+    .chip-bottom { bottom: 8%; inset-inline-end: -6%; }
+
+    /* Marquee trust bar */
+    .marquee {
+      overflow: hidden;
+      border-block: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      padding: var(--space-2) 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: var(--space-6);
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      white-space: nowrap;
+    }
+
+    .marquee-item i { color: var(--color-accent); font-size: 1.05rem; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+    /* Categories */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-3);
+    }
+
+    .category-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      display: block;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+    }
+
+    .category-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-out);
+    }
+
+    .category-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(38, 24, 20, 0.85) 0%, rgba(38, 24, 20, 0.1) 55%, transparent 100%);
+    }
+
+    .category-card:hover img { transform: scale(1.07); }
+
+    .category-content {
+      position: absolute;
+      bottom: 0;
+      inset-inline: 0;
+      padding: var(--space-3);
+      z-index: 2;
+      color: #fff;
+    }
+
+    .category-title {
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .category-content p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.78);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+    }
+
+    /* Brand story */
+    .brand-story {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(30rem 20rem at 15% 10%, var(--color-accent-soft), transparent 60%),
+        radial-gradient(30rem 20rem at 85% 90%, var(--color-sage-soft), transparent 60%),
+        var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8) var(--space-4);
+      text-align: center;
+    }
+
+    /* Ingredients */
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+    }
+
+    .ingredient-item {
+      text-align: center;
+      padding: var(--space-4) var(--space-3);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+    }
+
+    .ingredient-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+
+    .ingredient-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto var(--space-3);
+      background: var(--color-accent-soft);
+      border: 1px solid var(--color-accent-ring);
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      color: var(--color-accent);
+    }
+
+    .ingredient-item p { font-size: 0.92rem; }
+
+    .ingredient-item .badge { margin-top: var(--space-3); }
+
+    /* Steps */
+    .routine-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-3);
+      counter-reset: step;
+    }
+
+    .routine-step {
+      position: relative;
+      padding: var(--space-4) var(--space-3);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+    }
+
+    .routine-step::before {
+      counter-increment: step;
+      content: '0' counter(step);
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--color-accent);
+      opacity: 0.35;
+      display: block;
+      margin-bottom: var(--space-2);
+      line-height: 1;
+    }
+
+    .routine-step h4 { margin-bottom: 6px; }
+    .routine-step p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+    }
+
+    .testimonial-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+
+    .stars { color: #d8a24a; letter-spacing: 2px; font-size: 0.95rem; }
+
+    .testimonial-card blockquote {
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .reviewer { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+
+    .reviewer-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--bg-secondary);
+      color: var(--color-accent);
+      font-family: var(--font-heading);
+      border: 1px solid var(--border-color);
+    }
+
+    .reviewer p { margin: 0; font-size: 0.9rem; }
+    .reviewer small { color: var(--text-faint); font-size: 0.78rem; }
+
+    /* CTA */
+    .cta-section {
+      text-align: center;
+      padding: var(--space-8) 0;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(40rem 24rem at 50% 120%, var(--color-accent-soft), transparent 65%),
+        var(--bg-secondary);
+      border-block: 1px solid var(--border-color);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; gap: var(--space-5); }
+      .hero-home { min-height: auto; }
+      .hero-visual { max-width: 460px; margin-inline: auto; width: 100%; }
+      .chip-top { inset-inline-start: 4%; }
+      .chip-bottom { inset-inline-end: 4%; }
+      .categories-grid,
+      .routine-grid { grid-template-columns: repeat(2, 1fr); }
+      .ingredients-grid,
+      .testimonial-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .categories-grid,
+      .routine-grid { grid-template-columns: 1fr; }
+      .hero-chip { display: none; }
+      .brand-story { padding: var(--space-6) var(--space-3); border-radius: var(--radius-lg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">Glowly.</a>
+
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="home2.html" class="nav-link">Home 2</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn theme-toggle" aria-label="Toggle Theme">
+            <i class="ph ph-moon"></i>
+          </button>
+          <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+            <i class="ph ph-arrows-left-right"></i>
+          </button>
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
+
+        <button class="hamburger" aria-label="Open Menu">
+          <i class="ph ph-list"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="drawer-overlay"></div>
+  <div class="drawer">
+    <div class="drawer-header">
+      <div class="logo">Glowly.</div>
+      <button class="drawer-close" aria-label="Close Menu">
+        <i class="ph ph-x"></i>
+      </button>
+    </div>
+
+    <div class="drawer-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="home2.html" class="nav-link">Home 2</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+
+    <div class="drawer-actions">
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" aria-label="Toggle Theme">
+          <i class="ph ph-moon"></i>
+        </button>
+        <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+          <i class="ph ph-arrows-left-right"></i>
+        </button>
+      </div>
+      <a href="login.html" class="btn btn-outline">Login</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero-home">
+      <div class="aura float-anim" style="width: 380px; height: 380px; background: var(--color-accent); opacity: 0.16; top: -6%; inset-inline-end: -4%;"></div>
+      <div class="aura" style="width: 320px; height: 320px; background: var(--color-sage); opacity: 0.14; bottom: -10%; inset-inline-start: -8%;"></div>
+
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow animate-on-scroll">Skin-first formulations</span>
+
+            <h1 class="animate-on-scroll delay-1">
+              <span class="typing-text" style="--type-width: 13ch;">Radiant skin,</span><br>
+              bottled <span class="text-gradient">beautifully.</span>
+            </h1>
+
+            <p class="lead animate-on-scroll delay-2">
+              Dewy, barrier-friendly formulas with every ingredient printed in full —
+              percentages included. No mystery blends, no harsh surprises.
+            </p>
+
+            <div class="hero-actions animate-on-scroll delay-3">
+              <a href="products.html" class="btn btn-primary btn-lg">
+                Shop the collection <i class="ph ph-arrow-right"></i>
+              </a>
+              <a href="products.html#consultation" class="btn btn-outline btn-lg">
+                Free skin consultation
+              </a>
+            </div>
+
+            <div class="hero-trust animate-on-scroll delay-4">
+              <span class="trust-item"><i class="ph ph-flask"></i> Full INCI disclosure</span>
+              <span class="trust-item"><i class="ph ph-rabbit"></i> Cruelty-free &amp; vegan</span>
+              <span class="trust-item"><i class="ph ph-heart"></i> 2,100+ happy customers</span>
+            </div>
+          </div>
+
+          <div class="hero-visual animate-on-scroll delay-2">
+            <div class="hero-frame">
+              <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop"
+                   alt="Glowly serum bottle on a soft cream backdrop">
+            </div>
+
+            <div class="hero-chip chip-top float-anim">
+              <i class="ph ph-drop"></i>
+              <div>
+                <strong>2% Hyaluronic Acid</strong>
+                <span>Listed at exact strength</span>
+              </div>
+            </div>
+
+            <div class="hero-chip chip-bottom">
+              <i class="ph ph-star"></i>
+              <div>
+                <strong>4.8 / 5 average</strong>
+                <span>From 2,100+ reviews</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><i class="ph ph-leaf"></i> Vegan formulas</span>
+        <span class="marquee-item"><i class="ph ph-prohibit"></i> No added fragrance</span>
+        <span class="marquee-item"><i class="ph ph-percent"></i> Actives at stated strength</span>
+        <span class="marquee-item"><i class="ph ph-recycle"></i> Refillable packaging</span>
+        <span class="marquee-item"><i class="ph ph-seal-check"></i> Dermatologist reviewed</span>
+        <span class="marquee-item"><i class="ph ph-leaf"></i> Vegan formulas</span>
+        <span class="marquee-item"><i class="ph ph-prohibit"></i> No added fragrance</span>
+        <span class="marquee-item"><i class="ph ph-percent"></i> Actives at stated strength</span>
+        <span class="marquee-item"><i class="ph ph-recycle"></i> Refillable packaging</span>
+        <span class="marquee-item"><i class="ph ph-seal-check"></i> Dermatologist reviewed</span>
+      </div>
+    </div>
+
+    <!-- PRODUCT CATEGORIES -->
+    <section>
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <span class="eyebrow">Shop by category</span>
+          <h2>Curated essentials, four steps</h2>
+          <p>Everything your routine needs — and deliberately nothing it doesn't.</p>
+        </div>
+
+        <div class="categories-grid animate-on-scroll delay-1">
+          <a href="products.html?category=cleansers" class="category-card">
+            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1287&auto=format&fit=crop" alt="Cleansers">
+            <div class="category-content">
+              <h3 class="category-title">Cleansers</h3>
+              <p><i class="ph ph-drop"></i> Balanced pH, never stripping</p>
+            </div>
+          </a>
+          <a href="products.html?category=serums" class="category-card">
+            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop" alt="Serums">
+            <div class="category-content">
+              <h3 class="category-title">Serums</h3>
+              <p><i class="ph ph-sparkle"></i> Targeted actives, honest %</p>
+            </div>
+          </a>
+          <a href="products.html?category=moisturizers" class="category-card">
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=1353&auto=format&fit=crop" alt="Moisturizers">
+            <div class="category-content">
+              <h3 class="category-title">Moisturizers</h3>
+              <p><i class="ph ph-cloud"></i> Barrier-first hydration</p>
+            </div>
+          </a>
+          <a href="products.html?category=sunscreens" class="category-card">
+            <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=1288&auto=format&fit=crop" alt="Sunscreens">
+            <div class="category-content">
+              <h3 class="category-title">Sunscreens</h3>
+              <p><i class="ph ph-sun"></i> No white cast, any tone</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND STORY -->
+    <section style="padding-top: var(--space-3);">
+      <div class="container">
+        <div class="brand-story animate-on-scroll">
+          <span class="eyebrow" style="justify-content: center;">Our promise</span>
+          <h2>Soft, safe, transparent</h2>
+          <p class="lead" style="margin: var(--space-3) auto var(--space-4); max-width: 700px;">
+            Skincare shouldn't be a secret. Every Glowly product lists exactly what's inside, what it does,
+            and why it's there — no clinical jargon, just pure, skin-loving ingredients.
+          </p>
+          <div style="display: flex; gap: var(--space-2); justify-content: center; flex-wrap: wrap;">
+            <a href="about.html" class="btn btn-primary">Our philosophy</a>
+            <a href="products.html" class="btn btn-outline">Read the labels</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INGREDIENT HIGHLIGHTS -->
+    <section>
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <span class="eyebrow">Ingredient transparency</span>
+          <h2>Hero ingredients</h2>
+          <p>The gentle powerhouses behind our glowing results — at strengths we publish.</p>
+        </div>
+
+        <div class="ingredients-grid animate-on-scroll delay-1">
+          <div class="ingredient-item">
+            <div class="ingredient-icon"><i class="ph ph-drop"></i></div>
+            <h4>Hyaluronic Acid</h4>
+            <p class="text-muted">Draws moisture into the skin for a plump, dewy finish that lasts all day.</p>
+            <span class="badge">Used at 2%</span>
+          </div>
+          <div class="ingredient-item">
+            <div class="ingredient-icon"><i class="ph ph-sparkle"></i></div>
+            <h4>Niacinamide</h4>
+            <p class="text-muted">A brightening vitamin B3 derivative that evens tone and refines texture.</p>
+            <span class="badge">Used at 4–10%</span>
+          </div>
+          <div class="ingredient-item">
+            <div class="ingredient-icon"><i class="ph ph-leaf"></i></div>
+            <h4>Centella Asiatica</h4>
+            <p class="text-muted">Also known as Cica — a botanical extract that calms redness and soothes irritation.</p>
+            <span class="badge">Used at 2%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTINE -->
+    <section style="padding-top: 0;">
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <span class="eyebrow">How to layer</span>
+          <h2>A routine that takes four minutes</h2>
+        </div>
+
+        <div class="routine-grid animate-on-scroll delay-1">
+          <div class="routine-step">
+            <h4>Cleanse</h4>
+            <p>Lift oil, SPF and grime with a pH-balanced gel or balm — never a squeaky finish.</p>
+          </div>
+          <div class="routine-step">
+            <h4>Treat</h4>
+            <p>Apply your serum to damp skin so the humectants have water to hold on to.</p>
+          </div>
+          <div class="routine-step">
+            <h4>Moisturize</h4>
+            <p>Seal it in with ceramides or a light gel, depending on how your skin feels that day.</p>
+          </div>
+          <div class="routine-step">
+            <h4>Protect</h4>
+            <p>Finish every morning with SPF 30+. It's the step that makes the rest worth doing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section style="padding-top: 0;">
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <span class="eyebrow">Skin journeys</span>
+          <h2>What people notice first</h2>
+        </div>
+
+        <div class="testimonial-grid animate-on-scroll delay-1">
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <blockquote>"My skin has never felt softer. The transparency about ingredients gave me the confidence to try it."</blockquote>
+            <div class="reviewer">
+              <span class="reviewer-avatar">S</span>
+              <div>
+                <p>Sarah J.</p>
+                <small>Combination skin · 4 months in</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <blockquote>"The barrier cream is incredible. It feels light but hydrates perfectly all day long."</blockquote>
+            <div class="reviewer">
+              <span class="reviewer-avatar">E</span>
+              <div>
+                <p>Elena M.</p>
+                <small>Dry skin · 7 months in</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <blockquote>"Finally, products that don't irritate my sensitive skin — and a label I can actually read."</blockquote>
+            <div class="reviewer">
+              <span class="reviewer-avatar">C</span>
+              <div>
+                <p>Chloe T.</p>
+                <small>Sensitive skin · 1 year in</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container animate-on-scroll">
+        <span class="eyebrow" style="justify-content: center;">No obligation</span>
+        <h2 style="margin-bottom: var(--space-2);">Not sure what your skin needs?</h2>
+        <p class="lead" style="margin: 0 auto var(--space-4); max-width: 560px;">
+          Answer a few questions and our advisors will write you a routine — including what to skip.
+        </p>
+        <a href="products.html#consultation" class="btn btn-primary btn-lg">
+          Start your consultation <i class="ph ph-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo" style="margin-bottom: var(--space-2);">Glowly.</a>
+          <p class="text-muted" style="max-width: 300px;">
+            Soft, safe, and transparent skincare designed to bring out your natural, radiant glow.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" aria-label="TikTok"><i class="ph ph-tiktok-logo"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+            <a href="contact.html" aria-label="Email"><i class="ph ph-envelope-simple"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <div class="footer-links">
+            <a href="products.html">All Products</a>
+            <a href="products.html?category=cleansers">Cleansers</a>
+            <a href="products.html?category=serums">Serums</a>
+            <a href="products.html?category=moisturizers">Moisturizers</a>
+            <a href="products.html?category=sunscreens">Sunscreens</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Discover</h4>
+          <div class="footer-links">
+            <a href="about.html">Our Story</a>
+            <a href="blog.html">The Glow Blog</a>
+            <a href="products.html#consultation">Skin Consultation</a>
+            <a href="about.html">Ingredients Glossary</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <div class="footer-links">
+            <a href="contact.html">Contact Us</a>
+            <a href="contact.html">Shipping &amp; Returns</a>
+            <a href="login.html">Your Account</a>
+            <a href="register.html">Create Account</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Glowly. All rights reserved.</p>
+        <p>Made with care for every skin type.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

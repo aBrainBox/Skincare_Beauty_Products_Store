@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glowly | Home 2</title>
+  <meta name="description" content="Glowly is a premium skincare & beauty products store focusing on soft, radiant, and skin-first ingredients.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  
+  <style>
+    /* Home 2 specific styles */
+    .hero-split {
+      display: flex;
+      flex-wrap: wrap;
+      min-height: 100vh;
+      padding-top: 80px; /* offset header */
+    }
+    
+    .hero-split-text {
+      flex: 1 1 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--space-8);
+      background: var(--bg-primary);
+    }
+    
+    .hero-split-img {
+      flex: 1 1 50%;
+      position: relative;
+      background-image: url('https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?q=80&w=2574&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      min-height: 50vh;
+    }
+    
+    .collection-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-soft);
+      padding: var(--space-6) var(--space-5);
+      margin-top: var(--space-8);
+    }
+    
+    .collection-banner-text {
+      max-width: 50%;
+    }
+    
+    .banner-img-stack {
+      position: relative;
+      width: 40%;
+      height: 300px;
+    }
+    
+    .banner-img-stack img {
+      position: absolute;
+      border-radius: var(--radius-soft);
+      box-shadow: var(--shadow-soft);
+      width: 80%;
+      height: 80%;
+      object-fit: cover;
+    }
+    
+    .banner-img-stack img:first-child {
+      top: 0; left: 0;
+      z-index: 1;
+    }
+    
+    .banner-img-stack img:last-child {
+      bottom: 0; right: 0;
+      z-index: 2;
+      border: 4px solid var(--bg-secondary);
+    }
+
+    /* Animation specifically for this page */
+    .slide-in-right {
+      opacity: 0;
+      transform: translateX(50px);
+      will-change: transform, opacity;
+      animation: slideInRight 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+    
+    @keyframes slideInRight {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-split-text { padding: var(--space-4); }
+      .collection-banner { flex-direction: column; text-align: center; }
+      .collection-banner-text { max-width: 100%; margin-bottom: var(--space-4); }
+      .banner-img-stack { width: 100%; max-width: 400px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">Glowly.</a>
+        
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="home2.html" class="nav-link active">Home 2</a></li>
+          <li><a href="products.html" class="nav-link">Products</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="blog.html" class="nav-link">Blog</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+          <button class="icon-btn theme-toggle" aria-label="Toggle Theme">
+            <i class="ph ph-moon"></i>
+          </button>
+          <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+            <i class="ph ph-arrows-left-right"></i>
+          </button>
+          <a href="login.html" class="btn btn-outline" style="padding: 8px 20px;">Login</a>
+        </div>
+        
+        <button class="hamburger" aria-label="Open Menu">
+          <i class="ph ph-list"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="drawer-overlay"></div>
+  <div class="drawer">
+    <div class="drawer-header">
+      <div class="logo">Glowly.</div>
+      <button class="drawer-close" aria-label="Close Menu">
+        <i class="ph ph-x"></i>
+      </button>
+    </div>
+    
+    <div class="drawer-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="home2.html" class="nav-link active">Home 2</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    
+    <div class="drawer-actions">
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" aria-label="Toggle Theme">
+          <i class="ph ph-moon"></i>
+        </button>
+        <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+          <i class="ph ph-arrows-left-right"></i>
+        </button>
+      </div>
+      <a href="login.html" class="btn btn-outline">Login</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO SPLIT -->
+    <section class="hero-split" style="padding-top: 0; padding-bottom: 0;">
+      <div class="hero-split-text">
+        <div style="max-width: 500px; margin: 0 auto; margin-top: 80px;">
+          <h1 class="animate-on-scroll delay-1" style="font-size: clamp(2.5rem, 4vw, 4.5rem);">Skincare that feels like you.</h1>
+          <p class="lead animate-on-scroll delay-2" style="margin-bottom: var(--space-4);">
+            Embrace your natural texture with formulations that hydrate, protect, and glow. Designed for sensitive and demanding skin.
+          </p>
+          <div class="animate-on-scroll delay-3" style="display: flex; gap: var(--space-2);">
+            <a href="products.html" class="btn btn-primary">
+              Explore Products
+            </a>
+            <a href="contact.html" class="btn btn-outline">
+              Skin Quiz
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-split-img slide-in-right"></div>
+    </section>
+
+    <!-- HIGHLIGHTED PRODUCTS -->
+    <section>
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <h2>Bestsellers</h2>
+          <p>Our community's absolute favorites for a daily glow.</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4);" class="animate-on-scroll delay-1">
+          <!-- Product Card 1 -->
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop" alt="Hydrating Serum">
+            </div>
+            <span class="product-tag">Serum</span>
+            <h3 class="product-title">Dewy Hydrating Serum</h3>
+            <p class="product-desc">With 2% Hyaluronic Acid and Panthenol.</p>
+            <a href="products.html" class="btn btn-outline" style="width: 100%;">View Details</a>
+          </div>
+          <!-- Product Card 2 -->
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=1353&auto=format&fit=crop" alt="Nourishing Moisturizer">
+            </div>
+            <span class="product-tag">Moisturizer</span>
+            <h3 class="product-title">Barrier Repair Cream</h3>
+            <p class="product-desc">Rich in Ceramides and Centella Asiatica.</p>
+            <a href="products.html" class="btn btn-outline" style="width: 100%;">View Details</a>
+          </div>
+          <!-- Product Card 3 -->
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1287&auto=format&fit=crop" alt="Gentle Cleanser">
+            </div>
+            <span class="product-tag">Cleanser</span>
+            <h3 class="product-title">Oat Milk Cleanser</h3>
+            <p class="product-desc">A non-stripping formula for everyday use.</p>
+            <a href="products.html" class="btn btn-outline" style="width: 100%;">View Details</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTION BANNER -->
+    <section style="padding-top: 0;">
+      <div class="container">
+        <div class="collection-banner animate-on-scroll">
+          <div class="collection-banner-text">
+            <h2>The Evening Ritual</h2>
+            <p class="lead" style="margin-bottom: var(--space-3);">
+              Unwind with our curated evening set. Deep cleanse, intensive hydration, and overnight repair to wake up glowing.
+            </p>
+            <a href="products.html" class="btn btn-primary">Discover the Ritual</a>
+          </div>
+          <div class="banner-img-stack">
+            <img src="https://images.unsplash.com/photo-1611077544679-05eb82b78a2e?q=80&w=1471&auto=format&fit=crop" alt="Skincare routine 1">
+            <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=1335&auto=format&fit=crop" alt="Skincare routine 2">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo" style="margin-bottom: var(--space-2); display: inline-block;">Glowly.</a>
+          <p class="text-muted" style="max-width: 300px;">
+            Soft, safe, and transparent skincare designed to bring out your natural, radiant glow.
+          </p>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <div class="footer-links">
+            <a href="products.html">All Products</a>
+            <a href="products.html">Cleansers</a>
+            <a href="products.html">Serums</a>
+            <a href="products.html">Moisturizers</a>
+            <a href="products.html">Sunscreens</a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Discover</h4>
+          <div class="footer-links">
+            <a href="about.html">Our Story</a>
+            <a href="blog.html">The Glow Blog</a>
+            <a href="contact.html">Skin Consultation</a>
+            <a href="#">Ingredients Glossary</a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <div class="footer-links">
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">Pinterest</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Glowly. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
