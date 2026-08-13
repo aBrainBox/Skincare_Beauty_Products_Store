@@ -167,9 +167,7 @@ function renderRoutine(picks, state) {
       <p>${p.why}</p>
       <div class="routine-card-foot">
         <span class="routine-price">$${p.price}</span>
-        <a href="products.html?category=${p.category}" class="link-arrow">
-          View <i class="ph ph-arrow-right"></i>
-        </a>
+        <a href="products.html?category=${p.category}" class="link-arrow">View</a>
       </div>
     </div>`).join('');
 

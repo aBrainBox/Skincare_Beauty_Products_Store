@@ -54,15 +54,20 @@
       flex-grow: 1;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
     }
     
+    /* Every text block below is a fixed-line box, so the meta, title,
+       excerpt and link all start and end on the same line across cards. */
     .blog-meta {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
       font-size: 0.85rem;
       color: var(--text-muted);
       margin-bottom: var(--space-2);
+      text-align: center;
+      line-height: 1.4;
+      width: 100%;
+      min-height: 1.4em;   /* one line */
     }
     
     .blog-tag {
@@ -74,18 +79,39 @@
     
     .blog-title {
       font-size: 1.25rem;
+      line-height: 1.3;
       margin-bottom: var(--space-2);
+      width: 100%;
+      /* Reserve two lines and cap at two, so a one-line title
+         still pushes the excerpt down to the same place. */
+      min-height: calc(1.3em * 2);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
     }
-    
+
     .blog-excerpt {
       color: var(--text-muted);
       margin-bottom: var(--space-4);
       flex-grow: 1;
+      text-align: justify;
+      text-align-last: center;
+      width: 100%;
+      line-height: 1.6;
+      min-height: calc(1.6em * 3);   /* three lines */
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
     }
     
     .blog-read-more {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 4px;
       font-weight: 500;
       color: var(--text-main);
@@ -170,7 +196,7 @@
               </div>
               <h3 class="blog-title"><a href="blog-single.html">The Ultimate Evening Routine for Repair</a></h3>
               <p class="blog-excerpt">Discover how to layer your serums and moisturizers to maximize overnight skin regeneration.</p>
-              <a href="blog-single.html" class="blog-read-more">Read Article <i class="ph ph-arrow-right"></i></a>
+              <a href="blog-single.html" class="blog-read-more">Read Article</a>
             </div>
           </article>
 
@@ -187,7 +213,7 @@
               </div>
               <h3 class="blog-title"><a href="blog-single.html">Why Niacinamide is the Ultimate Multitasker</a></h3>
               <p class="blog-excerpt">From minimizing pores to evening out tone, here's why vitamin B3 deserves a spot in your cabinet.</p>
-              <a href="blog-single.html" class="blog-read-more">Read Article <i class="ph ph-arrow-right"></i></a>
+              <a href="blog-single.html" class="blog-read-more">Read Article</a>
             </div>
           </article>
 
@@ -204,7 +230,7 @@
               </div>
               <h3 class="blog-title"><a href="blog-single.html">Debunking Common SPF Myths</a></h3>
               <p class="blog-excerpt">Do you really need sunscreen indoors? We break down the most persistent sun protection myths.</p>
-              <a href="blog-single.html" class="blog-read-more">Read Article <i class="ph ph-arrow-right"></i></a>
+              <a href="blog-single.html" class="blog-read-more">Read Article</a>
             </div>
           </article>
 
@@ -220,8 +246,8 @@
                 <span>Sep 19, 2026</span>
               </div>
               <h3 class="blog-title"><a href="blog-single.html">How to Read an INCI List in 60 Seconds</a></h3>
-              <p class="blog-excerpt">Ingredients are listed by concentration — learn where the actives should sit, and what the last five names really mean.</p>
-              <a href="blog-single.html" class="blog-read-more">Read Article <i class="ph ph-arrow-right"></i></a>
+              <p class="blog-excerpt">Ingredients are listed by concentration — here's where the actives should sit on the label.</p>
+              <a href="blog-single.html" class="blog-read-more">Read Article</a>
             </div>
           </article>
 
@@ -237,8 +263,8 @@
                 <span>Sep 11, 2026</span>
               </div>
               <h3 class="blog-title"><a href="blog-single.html">What "Skin Barrier" Actually Means</a></h3>
-              <p class="blog-excerpt">Tightness, stinging and sudden redness usually point at one thing. Here's how ceramides put it back together.</p>
-              <a href="blog-single.html" class="blog-read-more">Read Article <i class="ph ph-arrow-right"></i></a>
+              <p class="blog-excerpt">Tightness, stinging and sudden redness point at one thing. Here's how ceramides fix it.</p>
+              <a href="blog-single.html" class="blog-read-more">Read Article</a>
             </div>
           </article>
 
@@ -254,8 +280,8 @@
                 <span>Sep 02, 2026</span>
               </div>
               <h3 class="blog-title"><a href="blog-single.html">Layering Actives Without the Irritation</a></h3>
-              <p class="blog-excerpt">Retinal, acids and vitamin C can share a routine — as long as they don't share a night. A simple weekly schedule.</p>
-              <a href="blog-single.html" class="blog-read-more">Read Article <i class="ph ph-arrow-right"></i></a>
+              <p class="blog-excerpt">Retinal, acids and vitamin C can share a routine — as long as they don't share a night.</p>
+              <a href="blog-single.html" class="blog-read-more">Read Article</a>
             </div>
           </article>
 

@@ -18,7 +18,7 @@
   --weight-h4: 500; --weight-body: 420; --weight-lead: 460;
   --weight-btn: 510; --weight-label: 470; --weight-caption: 400;
 
-  --size-h1: clamp(2.75rem, 5.2vw, 4.75rem);
+  --size-h1: clamp(1.85rem, 5.2vw, 4.75rem);
   --size-h2: clamp(1.9rem, 3.6vw, 3.1rem);
   --size-h3: clamp(1.4rem, 2.6vw, 2rem);
   --size-h4: clamp(1.15rem, 1.8vw, 1.45rem);
@@ -84,6 +84,10 @@
   --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --max-width: 1240px;
+
+  /* Tells the browser to paint native widgets — the open <select> popup,
+     date pickers, default scrollbars — in the matching scheme. */
+  color-scheme: light;
 }
 
 /* Dark Mode Colors (Warm Charcoal Rose) */
@@ -117,6 +121,8 @@
   --glass-border: rgba(255, 255, 255, 0.07);
 
   --header-bg: rgba(22, 19, 15, 0.72);
+
+  color-scheme: dark;
 }
 
 /* =========================================================
@@ -307,6 +313,38 @@ section {
 
 .surface-soft { background: var(--bg-secondary); }
 
+/* ---------------------------------------------------------
+  THREE-CARD GRID
+  Shared by every section that holds exactly three cards.
+    >= 1024px : 3 across
+    640-1023  : 2 across, a lone third card centred underneath
+    < 640px   : stacked one per row
+  Override the gap per section with --grid-gap.
+--------------------------------------------------------- */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap, var(--space-3));
+  align-items: stretch;
+}
+
+@media (max-width: 1023px) and (min-width: 640px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+
+  /* A third card with nothing beside it spans the row and centres itself,
+     matching the width a normal column would have. */
+  .grid-3 > :nth-child(3):last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - (var(--grid-gap, var(--space-3)) / 2));
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-3 > :nth-child(3):last-child { width: 100%; }
+}
+
 /* Hairline divider with a soft fade */
 .rule {
   height: 1px;
@@ -330,18 +368,45 @@ section {
   color: var(--color-accent);
   border: 1px solid var(--color-accent-ring);
   white-space: nowrap;
+  transition: transform 0.25s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.badge:hover {
+  transform: translateY(-2px);
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-xs);
 }
 
 .badge-sage {
   background: var(--color-sage-soft);
   color: var(--color-sage);
   border-color: transparent;
+  transition: transform 0.25s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.badge-sage:hover {
+  transform: translateY(-2px);
+  background: var(--color-sage);
+  color: #fff;
+  border-color: var(--color-sage);
+  box-shadow: var(--shadow-xs);
 }
 
 .badge-neutral {
   background: var(--bg-secondary);
   color: var(--text-muted);
   border-color: var(--border-color);
+  transition: transform 0.25s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.badge-neutral:hover {
+  transform: translateY(-2px);
+  background: var(--border-strong);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-xs);
 }
 
 /* =========================================================
@@ -883,7 +948,9 @@ html[dir="rtl"] .footer-links a:hover { transform: translateX(-3px); }
 .form-control {
   width: 100%;
   padding: 14px 16px;
-  background: var(--bg-primary);
+  /* background-color, never the `background` shorthand: selects carry a
+     chevron background-image that a shorthand here would reset. */
+  background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   color: var(--text-main);
@@ -899,7 +966,7 @@ html[dir="rtl"] .footer-links a:hover { transform: translateX(-3px); }
 .form-control:focus {
   outline: none;
   border-color: var(--color-accent);
-  background: var(--bg-card);
+  background-color: var(--bg-card);
   box-shadow: 0 0 0 4px var(--color-accent-ring);
 }
 
@@ -922,6 +989,15 @@ html[dir="rtl"] select.form-control {
 [data-theme="dark"] select.form-control {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ac9d98' stroke-width='2' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");
 }
+
+/* The open list is drawn by the OS; these are the only two properties
+   it reliably honours. */
+select.form-control option {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+}
+
+select.form-control option:disabled { color: var(--text-faint); }
 
 textarea.form-control { resize: vertical; min-height: 130px; }
 

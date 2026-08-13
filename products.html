@@ -169,7 +169,7 @@
     .search-field .form-control {
       padding-inline-start: 44px;
       border-radius: var(--radius-round);
-      background: var(--bg-card);
+      background-color: var(--bg-card);
     }
 
     .toolbar-select {
@@ -602,7 +602,13 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .consult-points { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-4); }
+    .consult-points {
+      display: inline-flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+      align-items: flex-start;
+    }
 
     .consult-point {
       display: flex;
@@ -610,6 +616,7 @@
       align-items: flex-start;
       color: var(--text-muted);
       font-size: 0.95rem;
+      text-align: left;
     }
 
     .consult-point i { color: var(--color-sage); font-size: 1.15rem; margin-top: 2px; }
@@ -622,6 +629,9 @@
       /* The toolbar is too tall to pin under the fixed header on small screens. */
       .toolbar { position: static; }
       .category-rail { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
       .transparency-grid,
       .consult-wrap { grid-template-columns: 1fr; gap: var(--space-5); }
     }
@@ -856,15 +866,15 @@
     <section class="transparency">
       <div class="container">
         <div class="transparency-grid">
-          <div class="animate-on-scroll">
-            <span class="eyebrow">Ingredient transparency</span>
+          <div class="animate-on-scroll" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+            <span class="eyebrow" style="justify-content: center;">Ingredient transparency</span>
             <h2>No proprietary blends.<br>No hidden fragrance.</h2>
             <p class="lead" style="margin-top: var(--space-3);">
               Every Glowly product publishes its complete INCI list, the strength of each active,
               and what that active is actually doing on your skin. If we can't justify an ingredient,
               it doesn't make the formula.
             </p>
-            <div style="margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: 10px;">
+            <div style="margin-top: var(--space-4); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
               <span class="badge"><i class="ph ph-seal-check"></i> Dermatologist reviewed</span>
               <span class="badge badge-sage"><i class="ph ph-leaf"></i> Vegan formulas</span>
               <span class="badge badge-neutral"><i class="ph ph-recycle"></i> Refillable packaging</span>
@@ -910,10 +920,10 @@
       <div class="container">
         <div class="consult-wrap">
 
-          <div class="animate-on-scroll">
-            <span class="eyebrow">Free consultation</span>
+          <div class="animate-on-scroll" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+            <span class="eyebrow" style="justify-content: center;">Free consultation</span>
             <h2>Not sure where to start?</h2>
-            <p class="lead" style="margin-top: var(--space-3);">
+            <p class="lead" style="margin-top: var(--space-3); max-width: 600px;">
               Tell us about your skin and one of our advisors will build a routine from the eight
               products above — including what to use when, and what to skip.
             </p>
@@ -971,7 +981,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary btn-block">
-              Request my routine <i class="ph ph-arrow-right"></i>
+              Request my routine
             </button>
             <p style="font-size: 0.8rem; color: var(--text-faint); margin-top: var(--space-2); text-align: center;">
               We only use your details to answer your enquiry.

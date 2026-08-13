@@ -413,7 +413,11 @@
 
     .review-badge .stars { color: #d8a24a; letter-spacing: 1px; }
 
-    .review-body { position: relative; min-width: 0; }
+    .review-body {
+      position: relative;
+      min-width: 0;
+      text-align: center;
+    }
 
     .review-mark {
       font-family: var(--font-heading);
@@ -463,6 +467,7 @@
     .review-controls {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: var(--space-2);
       flex-wrap: wrap;
     }
@@ -486,7 +491,7 @@
       transform: translateY(-2px);
     }
 
-    .review-dots { display: flex; gap: 8px; margin-inline-start: 4px; }
+    .review-dots { display: flex; gap: 8px; }
 
     .review-dot {
       width: 8px;
@@ -499,10 +504,13 @@
     .review-dot.active { width: 26px; background: var(--color-accent); }
 
     .review-counter {
-      margin-inline-start: auto;
       font-size: 0.82rem;
       color: var(--text-faint);
       font-variant-numeric: tabular-nums;
+      /* "01 / 04" is a sequence, not prose — keep it LTR so RTL
+         bidi reordering doesn't render it as "04 / 01". */
+      direction: ltr;
+      unicode-bidi: isolate;
     }
 
     /* Avatar strip doubles as the selector */
@@ -677,7 +685,7 @@
           <p>Our community's absolute favorites for a daily glow.</p>
         </div>
         
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4);" class="animate-on-scroll delay-1">
+        <div class="grid-3 animate-on-scroll delay-1" style="--grid-gap: var(--space-4);">
           <!-- Product Card 1 -->
           <div class="product-card">
             <div class="product-img-wrapper">
@@ -749,7 +757,7 @@
               </div>
 
               <a href="products.html" class="btn btn-primary btn-block">
-                Enquire about this ritual <i class="ph ph-arrow-right"></i>
+                Enquire about this ritual
               </a>
               <button class="btn btn-outline btn-block btn-sm" id="ritualReset" style="margin-top: 10px;">
                 Clear selection

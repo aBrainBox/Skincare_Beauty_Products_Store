@@ -13,77 +13,169 @@
   <link rel="stylesheet" href="assets/css/rtl.css">
   
   <style>
-    .contact-wrapper {
-      display: flex;
-      flex-wrap: wrap;
-      min-height: 100vh;
+    .contact-section {
+      padding: calc(76px + var(--space-6)) 0 var(--space-8);
     }
-    
-    .contact-info {
-      flex: 1 1 40%;
-      background: var(--bg-secondary);
-      padding: 120px var(--space-6) var(--space-6);
+
+    /* Two cards on one grid row — align-items: stretch keeps them
+       exactly the same height whatever their content does. */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--space-3);
+      align-items: stretch;
+    }
+
+    /* Form sits on the left, contact details on the right.
+       Ordered here rather than in the markup so the details still come
+       first in the reading/tab order. */
+    .contact-form-container { order: 1; }
+    .contact-info { order: 2; }
+
+    .contact-info,
+    .contact-form-container {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-soft);
     }
-    
+
+    .contact-info {
+      background:
+        radial-gradient(28rem 18rem at 15% 0%, var(--color-accent-soft), transparent 65%),
+        var(--bg-secondary);
+      text-align: center;
+    }
+
+    .contact-info .lead {
+      max-width: 42ch;
+      margin-inline: auto;
+    }
+
     .contact-form-container {
-      flex: 1 1 60%;
-      padding: 120px var(--space-6) var(--space-6);
-      background: var(--bg-primary);
+      background: var(--bg-card);
     }
-    
+
+    /* Mirror image of the map trick: if the form card is the shorter one,
+       the routine textarea takes up the slack instead of the button floating. */
+    .contact-form-container form {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    #groupMessage {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    #groupMessage textarea { flex-grow: 1; }
+
+    /* The intro block grows so the map soaks up any spare height
+       instead of leaving a gap above the social row. */
+    .contact-intro {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    /* The group is centred as a block, but the rows share one left edge
+       inside it — centring each row individually leaves them ragged. */
     .contact-details {
-      margin-top: var(--space-5);
+      margin-top: var(--space-4);
+      width: fit-content;
+      max-width: 100%;
+      margin-inline: auto;
+      text-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    
+
     .contact-item {
       display: flex;
       align-items: center;
-      gap: var(--space-3);
-      margin-bottom: var(--space-3);
-      font-size: 1.1rem;
-    }
-    
-    .contact-item i {
-      font-size: 1.5rem;
-      color: var(--color-accent);
-    }
-    
-    .map-placeholder {
-      width: 100%;
-      height: 250px;
+      gap: 14px;
+      font-size: 1rem;
+      padding: 10px 16px 10px 10px;
+      border-radius: var(--radius-round);
       background: var(--bg-card);
-      border-radius: var(--radius-soft);
-      margin-top: var(--space-5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      border: 1px dashed var(--border-color);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    html[dir="rtl"] .contact-item { padding: 10px 10px 10px 16px; }
+
+    .contact-item:hover { border-color: var(--color-accent); transform: translateY(-2px); }
+
+    .contact-item i {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      color: var(--color-accent);
+      background: var(--color-accent-soft);
     }
     
+    .map-embed {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 240px;
+      margin-top: var(--space-4);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .map-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Tone the light map tiles down to sit in the dark theme */
+    [data-theme="dark"] .map-embed iframe {
+      filter: invert(0.92) hue-rotate(180deg) saturate(0.8);
+    }
+
     .social-links {
       display: flex;
-      gap: var(--space-3);
-      margin-top: var(--space-5);
+      justify-content: center;
+      gap: 10px;
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border-color);
     }
-    
+
     .social-links a {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: var(--bg-primary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-main);
+      color: var(--text-muted);
     }
-    
+
     .social-links a:hover {
       background: var(--color-accent);
+      border-color: var(--color-accent);
       color: #fff;
+      transform: translateY(-2px);
     }
     
     /* Form Styles */
@@ -103,18 +195,16 @@
       display: flex;
     }
     
-    @media (max-width: 768px) {
-      .contact-info, .contact-form-container {
-        padding: 100px var(--space-4) var(--space-6);
-      }
+    @media (max-width: 900px) {
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .map-embed { flex: 0 0 auto; height: 260px; }
     }
-    
-    @media (max-width: 360px) {
+
+    @media (max-width: 560px) {
+      .contact-section { padding: calc(76px + var(--space-4)) 0 var(--space-6); }
       .contact-info, .contact-form-container {
-        padding: 80px var(--space-2) var(--space-4);
-      }
-      .contact-wrapper {
-        flex-direction: column;
+        padding: var(--space-3);
+        border-radius: var(--radius-md);
       }
     }
   </style>
@@ -169,11 +259,13 @@
   </div>
 
   <main>
-    <div class="contact-wrapper">
-      
+    <section class="contact-section">
+      <div class="container">
+        <div class="contact-wrapper">
+
       <!-- CONTACT INFO -->
       <div class="contact-info animate-on-scroll">
-        <div>
+        <div class="contact-intro">
           <h2>Get in Touch</h2>
           <p class="lead">Whether you need help building a routine or have a question about an order, our experts are here.</p>
           
@@ -192,8 +284,15 @@
             </div>
           </div>
           
-          <div class="map-placeholder">
-            <span>[ Google Maps Iframe Placeholder ]</span>
+          <!-- Map: replace the q= value with your real address,
+               e.g. q=123+Skincare+Ave,+Glow+City — no API key needed. -->
+          <div class="map-embed">
+            <iframe
+              title="Map showing the Glowly store location"
+              src="https://www.google.com/maps?q=40.7128,-74.0060&z=14&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
           </div>
         </div>
         
@@ -255,8 +354,10 @@
           <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-2);">Submit Consultation Request</button>
         </form>
       </div>
-      
-    </div>
+
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->

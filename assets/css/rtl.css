@@ -13,9 +13,6 @@ html[dir="rtl"] .text-center {
   text-align: center;
 }
 
-html[dir="rtl"] .logo {
-  /* No change usually needed for logo position in Flexbox row, it naturally flips */
-}
 
 /* Fix drawer side */
 html[dir="rtl"] .drawer {
@@ -38,19 +35,13 @@ html[dir="rtl"] .mr-auto {
   margin-left: auto;
 }
 
-html[dir="rtl"] .nav-actions {
-  /* Flexbox gap works in RTL natively, no need to flip if not using explicit margin */
-}
 
-html[dir="rtl"] .btn {
-  /* Gap handles the spacing between icon and text natively in flex row */
-}
-
-/* Adjust icons if needed */
-html[dir="rtl"] .ph-caret-right {
-  transform: rotate(180deg);
-}
-html[dir="rtl"] .ph-arrow-right {
+/* Directional icons flip. Both members of a pair must be listed —
+   flipping only the "right" ones leaves prev/next both pointing the same way. */
+html[dir="rtl"] .ph-caret-right,
+html[dir="rtl"] .ph-caret-left,
+html[dir="rtl"] .ph-arrow-right,
+html[dir="rtl"] .ph-arrow-left {
   transform: rotate(180deg);
 }
 
@@ -59,8 +50,5 @@ html[dir="rtl"] .form-group {
   text-align: right;
 }
 
-html[dir="rtl"] .product-card {
-  /* Flex direction column stays the same, text-align center stays the same */
-}
 
 /* Grid columns flip automatically in RTL when using CSS Grid without fixed positioning */

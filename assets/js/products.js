@@ -319,9 +319,7 @@ function productCard(p, index) {
 
     <div class="product-foot">
       <span class="product-price">$${p.price}</span>
-      <button class="btn btn-primary btn-sm enquire-btn" data-product="${p.name}">
-        Enquire <i class="ph ph-arrow-right"></i>
-      </button>
+      <button class="btn btn-primary btn-sm enquire-btn" data-product="${p.name}">Enquire</button>
     </div>
 
     <div class="ingredient-accordion">

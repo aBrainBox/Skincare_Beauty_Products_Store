@@ -39,11 +39,16 @@
       z-index: 2;
     }
 
+    .hero-content {
+      text-align: center;
+    }
+
     .hero-content h1 { margin-bottom: var(--space-3); }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: var(--space-2);
       margin-top: var(--space-4);
     }
@@ -51,6 +56,7 @@
     .hero-trust {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: var(--space-3);
       margin-top: var(--space-5);
       padding-top: var(--space-4);
@@ -223,13 +229,7 @@
       text-align: center;
     }
 
-    /* Ingredients */
-    .ingredients-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-3);
-    }
-
+    /* Ingredients — layout comes from the shared .grid-3 utility */
     .ingredient-item {
       text-align: center;
       background: var(--bg-card);
@@ -343,18 +343,21 @@
 
     .routine-photo .step-num::before { content: '0' counter(step); }
 
-    .routine-body { padding: var(--space-3); }
-
-    .routine-step h4 { margin-bottom: 6px; }
-    .routine-step p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
-
-    /* Testimonials */
-    .testimonial-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-3);
+    .routine-body {
+      padding: var(--space-3);
+      text-align: center;
     }
 
+    .routine-step h4 { margin-bottom: 6px; }
+
+    .routine-step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 auto;
+      max-width: 30ch;
+    }
+
+    /* Testimonials — layout comes from the shared .grid-3 utility */
     .testimonial-card {
       background: var(--bg-card);
       padding: var(--space-4);
@@ -363,6 +366,8 @@
       border: 1px solid var(--border-color);
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: var(--space-2);
       transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
     }
@@ -377,9 +382,18 @@
       line-height: 1.5;
       color: var(--text-main);
       letter-spacing: -0.01em;
+      /* Four-line box keeps the product strip level across all three cards */
+      min-height: calc(1.5em * 4);
     }
 
-    .reviewer { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+    .reviewer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: var(--space-1);
+    }
 
     .reviewer-avatar {
       width: 48px;
@@ -396,8 +410,10 @@
     .reviewer small { color: var(--text-faint); font-size: 0.78rem; }
 
     .testimonial-product {
+      width: 100%;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 12px;
       padding: 10px;
       border-radius: var(--radius-sm);
@@ -426,6 +442,7 @@
       font-size: 0.88rem;
       color: var(--text-main);
       line-height: 1.35;
+      min-height: calc(1.35em * 2);
     }
 
     /* Routine finder (interactive) */
@@ -452,7 +469,10 @@
     .finder-controls {
       border-inline-end: 1px solid var(--border-color);
       padding-inline-end: var(--space-4);
+      text-align: center;
     }
+
+    .finder-controls .choice-group { justify-content: center; }
 
     .finder-q {
       font-size: 0.72rem;
@@ -486,6 +506,7 @@
       color: var(--text-muted);
       font-size: 0.95rem;
       margin-bottom: var(--space-3);
+      text-align: center;
     }
 
     #routineSummary strong { color: var(--color-accent); }
@@ -503,6 +524,8 @@
       background: var(--bg-primary);
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 8px;
       transition: border-color 0.3s ease, transform 0.3s var(--ease-out);
     }
@@ -516,7 +539,12 @@
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .routine-card-head { display: flex; align-items: center; gap: 10px; }
+    .routine-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
 
     .routine-step-icon {
       width: 34px; height: 34px;
@@ -534,19 +562,52 @@
       color: var(--text-faint);
     }
 
-    .routine-card h4 { margin: 0; font-size: 1.05rem; }
-    .routine-card p { font-size: 0.86rem; color: var(--text-muted); margin: 0; flex-grow: 1; }
-    .routine-card .badge { align-self: flex-start; }
+    /* Fixed line boxes so the badge, copy and footer sit on the same
+       baseline in all four cards, whatever the product name's length. */
+    .routine-card h4 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      min-height: calc(1.3em * 2);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+    }
+
+    .routine-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0;
+      flex-grow: 1;
+      line-height: 1.55;
+      min-height: calc(1.55em * 3);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+    }
+
+    .routine-card .badge { align-self: center; }
 
     .routine-card-foot {
+      width: 100%;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 10px;
+      align-items: baseline;
+      justify-content: center;
+      gap: var(--space-3);
+      margin-top: 4px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-color);
     }
 
-    .routine-price { font-family: var(--font-heading); font-size: 1.1rem; }
+    .routine-price {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      line-height: 1;
+    }
 
     /* CTA */
     .cta-section {
@@ -560,16 +621,34 @@
       border-block: 1px solid var(--border-color);
     }
 
-    @media (max-width: 1024px) {
+    /* Side by side but tight: pull the floating chips back in so they
+       don't clip against the viewport edge. */
+    @media (min-width: 1024px) and (max-width: 1200px) {
+      /* Drop the 100vh stretch here — it was padding the hero out with
+         empty space above and below the content. */
+      .hero-home {
+        min-height: auto;
+        padding: calc(76px + var(--space-4)) 0 var(--space-5);
+      }
+      .hero-grid { gap: var(--space-4); }
+      .hero-frame { aspect-ratio: 5 / 6; }
+      .chip-top { inset-inline-start: -2%; }
+      .chip-bottom { inset-inline-end: -2%; }
+    }
+
+    /* The hero stays two-up at 1024 and only stacks below it —
+       text first, image underneath, which is the DOM order already. */
+    @media (max-width: 1023px) {
       .hero-grid { grid-template-columns: 1fr; gap: var(--space-5); }
-      .hero-home { min-height: auto; }
-      .hero-visual { max-width: 460px; margin-inline: auto; width: 100%; }
+      .hero-home { min-height: auto; padding-top: calc(76px + var(--space-5)); }
+      .hero-visual { max-width: 420px; margin-inline: auto; width: 100%; }
       .chip-top { inset-inline-start: 4%; }
       .chip-bottom { inset-inline-end: 4%; }
+    }
+
+    @media (max-width: 1024px) {
       .categories-grid,
       .routine-grid { grid-template-columns: repeat(2, 1fr); }
-      .ingredients-grid,
-      .testimonial-grid { grid-template-columns: 1fr; }
 
       .finder-panel { grid-template-columns: 1fr; }
       .finder-controls {
@@ -679,7 +758,7 @@
 
             <div class="hero-actions animate-on-scroll delay-3">
               <a href="products.html" class="btn btn-primary btn-lg">
-                Shop the collection <i class="ph ph-arrow-right"></i>
+                Shop the collection
               </a>
               <a href="products.html#consultation" class="btn btn-outline btn-lg">
                 Free skin consultation
@@ -804,7 +883,7 @@
           <p>The gentle powerhouses behind our glowing results — at strengths we publish.</p>
         </div>
 
-        <div class="ingredients-grid animate-on-scroll delay-1">
+        <div class="ingredients-grid grid-3 animate-on-scroll delay-1">
           <div class="ingredient-item">
             <div class="ingredient-photo">
               <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop"
@@ -949,9 +1028,9 @@
 
             <div class="routine-result" id="routineResult"></div>
 
-            <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-top: var(--space-4);">
               <a href="products.html" class="btn btn-primary" id="routineShopLink">
-                Shop this routine <i class="ph ph-arrow-right"></i>
+                Shop this routine
               </a>
               <a href="products.html#consultation" class="btn btn-outline">Ask an advisor instead</a>
             </div>
@@ -969,7 +1048,7 @@
           <h2>What people notice first</h2>
         </div>
 
-        <div class="testimonial-grid animate-on-scroll delay-1">
+        <div class="testimonial-grid grid-3 animate-on-scroll delay-1">
           <div class="testimonial-card">
             <div class="stars">
               <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
@@ -1051,7 +1130,7 @@
           Answer a few questions and our advisors will write you a routine — including what to skip.
         </p>
         <a href="products.html#consultation" class="btn btn-primary btn-lg">
-          Start your consultation <i class="ph ph-arrow-right"></i>
+          Start your consultation
         </a>
       </div>
     </section>
