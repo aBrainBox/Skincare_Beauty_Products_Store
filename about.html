@@ -79,6 +79,138 @@
       padding-right: 50%;
     }
     
+    /* Founders */
+    .founders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+    }
+
+    .founder-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+    }
+
+    .founder-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+
+    .founder-photo {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-secondary);
+    }
+
+    .founder-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-out);
+    }
+
+    .founder-card:hover .founder-photo img { transform: scale(1.06); }
+
+    .founder-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bg-card) 2%, rgba(0, 0, 0, 0.15) 55%, transparent 100%);
+    }
+
+    .founder-initials {
+      position: absolute;
+      z-index: 2;
+      bottom: -26px;
+      inset-inline-start: var(--space-3);
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: #fff;
+      background-image: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
+      box-shadow: var(--shadow-glow);
+      border: 3px solid var(--bg-card);
+    }
+
+    .founder-body {
+      padding: calc(26px + var(--space-2)) var(--space-3) var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-grow: 1;
+    }
+
+    .founder-role {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    .founder-body h3 { margin: 0; font-size: 1.25rem; }
+
+    .founder-body p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Only the bio absorbs the extra height, so the quotes stay aligned */
+    .founder-body > p:not(.founder-quote) { flex-grow: 1; }
+
+    .founder-quote {
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      border-inline-start: 2px solid var(--color-accent);
+      padding-inline-start: 12px;
+      margin-top: var(--space-1);
+    }
+
+    .founder-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .founder-social { display: flex; gap: 8px; }
+
+    .founder-social a {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .founder-social a:hover {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .founders-grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+    }
+
     @media (max-width: 768px) {
       .timeline::before { left: 20px; }
       .timeline-item { padding-right: 0; padding-left: 50px !important; justify-content: flex-start !important; }
@@ -159,6 +291,82 @@
             <p>At Glowly, we strip away the clinical jargon and the empty marketing promises. Our formulations are rooted in science but designed for comfort, focusing on restoring your skin's natural barrier and leaving you with a dewy, healthy glow.</p>
             <p>Every ingredient is intentionally chosen. If it doesn't serve a clear purpose or benefit your skin's health, it doesn't make the cut.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDERS -->
+    <section>
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <span class="eyebrow">The people behind it</span>
+          <h2>Meet the founders</h2>
+          <p>Three people who got tired of guessing what was in the bottle — and decided to print it instead.</p>
+        </div>
+
+        <div class="founders-grid">
+          <article class="founder-card animate-on-scroll">
+            <div class="founder-photo">
+              <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop"
+                   alt="Serums from the first Glowly formulation runs" loading="lazy">
+              <span class="founder-initials">AO</span>
+            </div>
+            <div class="founder-body">
+              <span class="founder-role">Co-founder &amp; Formulator</span>
+              <h3>Amara Okafor</h3>
+              <p>Cosmetic chemist with a decade in lab work, and the reason every percentage on our cartons is exact.</p>
+              <p class="founder-quote">"If I can't defend an ingredient in one sentence, it doesn't belong in the formula."</p>
+              <div class="founder-foot">
+                <span class="badge badge-neutral">Formulation</span>
+                <div class="founder-social">
+                  <a href="#" aria-label="Amara on Instagram"><i class="ph ph-instagram-logo"></i></a>
+                  <a href="contact.html" aria-label="Email Amara"><i class="ph ph-envelope-simple"></i></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="founder-card animate-on-scroll delay-1">
+            <div class="founder-photo">
+              <img src="https://images.unsplash.com/photo-1611077544679-05eb82b78a2e?q=80&w=1471&auto=format&fit=crop"
+                   alt="Product samples laid out for review" loading="lazy">
+              <span class="founder-initials">LP</span>
+            </div>
+            <div class="founder-body">
+              <span class="founder-role">Co-founder &amp; Head of Product</span>
+              <h3>Lina Persson</h3>
+              <p>Runs sourcing and packaging, and fought for the refill system long before it was easy to produce.</p>
+              <p class="founder-quote">"A good product should be a short list of things that all earn their place."</p>
+              <div class="founder-foot">
+                <span class="badge badge-neutral">Product</span>
+                <div class="founder-social">
+                  <a href="#" aria-label="Lina on Instagram"><i class="ph ph-instagram-logo"></i></a>
+                  <a href="contact.html" aria-label="Email Lina"><i class="ph ph-envelope-simple"></i></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="founder-card animate-on-scroll delay-2">
+            <div class="founder-photo">
+              <img src="https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?q=80&w=1287&auto=format&fit=crop"
+                   alt="Glowly consultation desk" loading="lazy">
+              <span class="founder-initials">RK</span>
+            </div>
+            <div class="founder-body">
+              <span class="founder-role">Co-founder &amp; Skin Advisor</span>
+              <h3>Rhea Kapoor</h3>
+              <p>Answers the consultation queue personally, and will happily tell you to buy fewer products.</p>
+              <p class="founder-quote">"Most skin problems are a routine problem, not a shopping problem."</p>
+              <div class="founder-foot">
+                <span class="badge badge-neutral">Consultations</span>
+                <div class="founder-social">
+                  <a href="#" aria-label="Rhea on Instagram"><i class="ph ph-instagram-logo"></i></a>
+                  <a href="contact.html" aria-label="Email Rhea"><i class="ph ph-envelope-simple"></i></a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>

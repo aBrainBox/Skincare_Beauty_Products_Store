@@ -84,6 +84,480 @@
       border: 4px solid var(--bg-secondary);
     }
 
+    /* Ritual builder (interactive) */
+    .ritual {
+      background:
+        radial-gradient(34rem 20rem at 85% 0%, var(--color-accent-soft), transparent 62%),
+        var(--bg-secondary);
+      border-block: 1px solid var(--border-color);
+    }
+
+    .ritual-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .ritual-steps { display: flex; flex-direction: column; gap: var(--space-2); }
+
+    .ritual-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      transition: opacity 0.3s ease, border-color 0.3s ease;
+    }
+
+    .ritual-step.skipped { opacity: 0.72; }
+
+    .ritual-step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: var(--space-2);
+    }
+
+    .ritual-step-icon {
+      width: 40px; height: 40px;
+      border-radius: 13px;
+      display: grid; place-items: center;
+      background: var(--color-accent-soft);
+      color: var(--color-accent);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .ritual-step-num {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      display: block;
+    }
+
+    .ritual-step-head h4 { margin: 0; font-size: 1.05rem; }
+
+    .ritual-step-state {
+      margin-inline-start: auto;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-round);
+      background: var(--color-sage-soft);
+      color: var(--color-sage);
+    }
+
+    .ritual-step.skipped .ritual-step-state {
+      background: var(--bg-secondary);
+      color: var(--text-faint);
+    }
+
+    .ritual-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ritual-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      transition: var(--transition);
+    }
+
+    html[dir="rtl"] .ritual-option { text-align: right; }
+
+    .ritual-option:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+    .ritual-option.selected {
+      border-color: var(--color-accent);
+      background: var(--color-accent-soft);
+      box-shadow: 0 0 0 3px var(--color-accent-ring);
+    }
+
+    .ritual-check {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.72rem;
+      color: transparent;
+      transition: var(--transition);
+    }
+
+    .ritual-option.selected .ritual-check {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #fff;
+    }
+
+    .ritual-option-body { flex-grow: 1; min-width: 0; }
+
+    .ritual-name {
+      display: block;
+      font-weight: 500;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .ritual-note {
+      display: block;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .ritual-best {
+      display: inline-block;
+      font-size: 0.71rem;
+      color: var(--color-accent);
+      margin-top: 7px;
+    }
+
+    .ritual-price {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    /* Summary */
+    .ritual-summary {
+      position: sticky;
+      top: 96px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-3);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .ritual-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .ritual-bar {
+      height: 6px;
+      border-radius: var(--radius-round);
+      background: var(--bg-secondary);
+      overflow: hidden;
+      margin-bottom: var(--space-3);
+    }
+
+    .ritual-bar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: var(--radius-round);
+      background-image: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
+      transition: width 0.45s var(--ease-out);
+    }
+
+    .ritual-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: var(--space-3); }
+
+    .ritual-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2px 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-color);
+      font-size: 0.87rem;
+    }
+
+    .ritual-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .summary-step {
+      grid-column: 1 / -1;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+
+    .summary-name { color: var(--text-main); line-height: 1.35; }
+    .summary-price { color: var(--text-muted); }
+
+    .summary-empty {
+      color: var(--text-faint);
+      font-size: 0.85rem;
+      border-bottom: none !important;
+      display: block !important;
+    }
+
+    .ritual-totals { border-top: 1px solid var(--border-color); padding-top: var(--space-2); }
+
+    .ritual-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .ritual-row.saving { color: var(--color-sage); }
+
+    .ritual-row.grand {
+      font-size: 1rem;
+      color: var(--text-main);
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+      margin-bottom: var(--space-3);
+    }
+
+    .ritual-row.grand strong {
+      font-family: var(--font-heading);
+      font-size: 1.6rem;
+      color: var(--color-accent);
+    }
+
+    .ritual-hint {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-top: var(--space-2);
+    }
+
+    .ritual-hint.unlocked { background: var(--color-sage-soft); color: var(--color-sage); }
+    .ritual-hint i { font-size: 1rem; }
+
+    @media (max-width: 1024px) {
+      .ritual-layout { grid-template-columns: 1fr; }
+      .ritual-summary { position: static; }
+    }
+
+    @media (max-width: 560px) {
+      .ritual-options { grid-template-columns: 1fr; }
+    }
+
+    /* Testimonial slider (home 2 only) */
+    .reviews {
+      background:
+        radial-gradient(32rem 20rem at 10% 100%, var(--color-sage-soft), transparent 62%),
+        var(--bg-primary);
+    }
+
+    .review-stage {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: var(--space-5);
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: var(--space-4);
+    }
+
+    .review-portrait {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: var(--bg-secondary);
+    }
+
+    .review-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .review-portrait::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(38, 24, 20, 0.55), transparent 55%);
+    }
+
+    .review-badge {
+      position: absolute;
+      z-index: 2;
+      bottom: 14px;
+      inset-inline: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-round);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.76rem;
+      color: #5c3a32;
+    }
+
+    .review-badge .stars { color: #d8a24a; letter-spacing: 1px; }
+
+    .review-body { position: relative; min-width: 0; }
+
+    .review-mark {
+      font-family: var(--font-heading);
+      font-size: 4rem;
+      line-height: 0.7;
+      color: var(--color-accent);
+      opacity: 0.25;
+      display: block;
+      margin-bottom: var(--space-2);
+    }
+
+    .review-quote {
+      font-family: var(--font-heading);
+      font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+      margin-bottom: var(--space-3);
+      min-height: 5.5em;
+    }
+
+    .review-result {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--color-sage);
+      background: var(--color-sage-soft);
+      border-radius: var(--radius-round);
+      padding: 7px 14px;
+      margin-bottom: var(--space-3);
+    }
+
+    .review-person { margin-bottom: var(--space-4); }
+
+    .review-name { font-weight: 500; color: var(--text-main); display: block; }
+
+    .review-meta { font-size: 0.83rem; color: var(--text-faint); }
+
+    .review-fade { animation: reviewFade 0.45s var(--ease-out) both; }
+
+    @keyframes reviewFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .review-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .review-nav {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .review-nav:hover {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .review-dots { display: flex; gap: 8px; margin-inline-start: 4px; }
+
+    .review-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-round);
+      background: var(--border-strong);
+      transition: var(--transition);
+    }
+
+    .review-dot.active { width: 26px; background: var(--color-accent); }
+
+    .review-counter {
+      margin-inline-start: auto;
+      font-size: 0.82rem;
+      color: var(--text-faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Avatar strip doubles as the selector */
+    .review-thumbs {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .review-thumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px 8px 8px;
+      border-radius: var(--radius-round);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      transition: var(--transition);
+    }
+
+    html[dir="rtl"] .review-thumb { padding: 8px 8px 8px 16px; }
+
+    .review-thumb img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-secondary);
+    }
+
+    .review-thumb span { font-size: 0.85rem; color: var(--text-muted); }
+
+    .review-thumb:hover { border-color: var(--color-accent); transform: translateY(-2px); }
+
+    .review-thumb.active {
+      border-color: var(--color-accent);
+      background: var(--color-accent-soft);
+    }
+
+    .review-thumb.active span { color: var(--color-accent); }
+
+    @media (max-width: 900px) {
+      .review-stage { grid-template-columns: 1fr; gap: var(--space-4); }
+      .review-portrait { max-width: 280px; margin-inline: auto; width: 100%; }
+      .review-quote { min-height: 0; }
+    }
+
+    @media (max-width: 560px) {
+      .review-stage { padding: var(--space-3); border-radius: var(--radius-lg); }
+      .review-thumb span { display: none; }
+      .review-thumb { padding: 8px; }
+    }
+
     /* Animation specifically for this page */
     .slide-in-right {
       opacity: 0;
@@ -238,6 +712,103 @@
       </div>
     </section>
 
+    <!-- INTERACTIVE RITUAL BUILDER -->
+    <section class="ritual" id="ritualBuilder">
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <span class="eyebrow">Interactive</span>
+          <h2>Build your own ritual</h2>
+          <p>Pick one product per step — tap a selected product again to skip that step.
+             Complete all four and 15% comes off automatically.</p>
+        </div>
+
+        <div class="ritual-layout animate-on-scroll delay-1">
+          <div class="ritual-steps" id="ritualSteps"></div>
+
+          <aside class="ritual-summary">
+            <div class="ritual-progress">
+              <span>Your ritual</span>
+              <span id="ritualProgress">0 of 4 steps</span>
+            </div>
+            <div class="ritual-bar"><span id="ritualBar"></span></div>
+
+            <ul class="ritual-list" id="ritualList"></ul>
+
+            <div class="ritual-totals">
+              <div class="ritual-row">
+                <span>Subtotal</span>
+                <span id="ritualSubtotal">$0</span>
+              </div>
+              <div class="ritual-row saving" id="ritualSavingRow" style="display: none;">
+                <span>Bundle saving (15%)</span>
+                <span id="ritualSaving">−$0</span>
+              </div>
+              <div class="ritual-row grand">
+                <span>Total</span>
+                <strong id="ritualTotal">$0</strong>
+              </div>
+
+              <a href="products.html" class="btn btn-primary btn-block">
+                Enquire about this ritual <i class="ph ph-arrow-right"></i>
+              </a>
+              <button class="btn btn-outline btn-block btn-sm" id="ritualReset" style="margin-top: 10px;">
+                Clear selection
+              </button>
+
+              <p class="ritual-hint" id="ritualHint"><i class="ph ph-info"></i> Add all four steps to save 15%.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL SLIDER -->
+    <section class="reviews" id="reviewSlider">
+      <div class="container">
+        <div class="section-title animate-on-scroll">
+          <span class="eyebrow">Real routines</span>
+          <h2>Six weeks in, here's what changed</h2>
+          <p>Long-form reviews from people who stuck with a routine — not one-line ratings.</p>
+        </div>
+
+        <div class="review-stage animate-on-scroll delay-1">
+          <div class="review-portrait">
+            <img id="reviewPhoto" src="https://randomuser.me/api/portraits/women/68.jpg" alt="" loading="lazy">
+            <div class="review-badge">
+              <span class="stars" id="reviewStars"></span>
+              <span id="reviewWhen">6 weeks in</span>
+            </div>
+          </div>
+
+          <div class="review-body">
+            <span class="review-mark" aria-hidden="true">“</span>
+
+            <blockquote class="review-quote" id="reviewQuote" role="status"></blockquote>
+
+            <span class="review-result" id="reviewResult"></span>
+
+            <div class="review-person">
+              <span class="review-name" id="reviewName"></span>
+              <span class="review-meta" id="reviewMeta"></span>
+            </div>
+
+            <div class="review-controls">
+              <button class="review-nav" id="reviewPrev" aria-label="Previous review">
+                <i class="ph ph-arrow-left"></i>
+              </button>
+              <button class="review-nav" id="reviewNext" aria-label="Next review">
+                <i class="ph ph-arrow-right"></i>
+              </button>
+              <div class="review-dots" id="reviewDots"></div>
+              <span class="review-counter" id="reviewCounter">01 / 04</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-thumbs" id="reviewThumbs"></div>
+      </div>
+    </section>
+
     <!-- COLLECTION BANNER -->
     <section style="padding-top: 0;">
       <div class="container">
@@ -309,5 +880,6 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/home2.js"></script>
 </body>
 </html>
