@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initRTL();
   initDrawer();
   initNavbarScroll();
+  initBackToTop();
   initAnimations();
 });
 
@@ -124,6 +125,31 @@ function initNavbarScroll() {
 
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+// ==========================================
+// BACK TO TOP
+// Built here rather than in markup so all pages pick it up.
+// ==========================================
+function initBackToTop() {
+  const btn = document.createElement('button');
+  btn.className = 'back-to-top';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.innerHTML = '<i class="ph ph-arrow-up"></i>';
+  document.body.appendChild(btn);
+
+  const onScroll = () => {
+    btn.classList.toggle('show', window.scrollY > 400);
+  };
+
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  btn.addEventListener('click', () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
 }
 
 // ==========================================

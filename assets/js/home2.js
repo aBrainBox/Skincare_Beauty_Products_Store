@@ -82,12 +82,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ==========================================
 // TESTIMONIAL SLIDER
-// Portraits are placeholders — swap `photo` for your own customer images.
+// `photo` drives both the large portrait and the avatar strip — the markup's
+// initial src is replaced from here on load, so change the paths below.
 // ==========================================
 const REVIEWS = [
   {
     name: 'Priya N.',
-    photo: 'https://randomuser.me/api/portraits/women/68.jpg',
+    photo: 'assets/images/review-portrait-1.jpg',
     meta: 'Combination skin · Ritual: gel cleanser, niacinamide, gel cream',
     when: '6 weeks in',
     rating: 5,
@@ -96,7 +97,7 @@ const REVIEWS = [
   },
   {
     name: 'Daniel R.',
-    photo: 'https://randomuser.me/api/portraits/men/32.jpg',
+    photo: 'assets/images/review-portrait-2.jpg',
     meta: 'Oily skin · Ritual: gel cleanser, niacinamide, SPF 50',
     when: '3 months in',
     rating: 5,
@@ -105,7 +106,7 @@ const REVIEWS = [
   },
   {
     name: 'Amelia K.',
-    photo: 'https://randomuser.me/api/portraits/women/44.jpg',
+    photo: 'assets/images/review-portrait-3.jpg',
     meta: 'Sensitive skin · Ritual: cleansing balm, hydrating serum, barrier cream',
     when: '2 months in',
     rating: 5,
@@ -114,7 +115,7 @@ const REVIEWS = [
   },
   {
     name: 'Tomas L.',
-    photo: 'https://randomuser.me/api/portraits/men/75.jpg',
+    photo: 'assets/images/review-portrait-4.jpg',
     meta: 'Dry skin · Ritual: cleansing balm, hydrating serum, mineral SPF 30',
     when: '5 weeks in',
     rating: 4.5,

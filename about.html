@@ -1,39 +1,47 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glowly | About Us</title>
-  <meta name="description" content="Learn about Glowly's philosophy, our story, and our commitment to clean, transparent skincare.">
-  
+  <!-- Favicon: inline SVG, no extra request -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c47668'/><path d='M16 5.5c4.2 5.4 6.7 9 6.7 12.1a6.7 6.7 0 0 1-13.4 0C9.3 14.5 11.8 10.9 16 5.5z' fill='%23fdfbf7'/></svg>">
+  <meta name="theme-color" content="#c47668">
+  <meta name="description"
+    content="Learn about Glowly's philosophy, our story, and our commitment to clean, transparent skincare.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/rtl.css">
-  
+
   <style>
-    .about-hero {
-      padding: 120px 0 var(--space-8);
-      text-align: center;
+    /* Sits directly under the hero, so it uses the page background
+       instead of the hero's blush — otherwise the two bleed together. */
+    .mission-section {
       background: var(--bg-primary);
     }
-    
+
     .timeline {
       position: relative;
       max-width: 800px;
       margin: 0 auto;
       padding: var(--space-4) 0;
     }
-    
+
     .timeline::before {
       content: '';
       position: absolute;
-      top: 0; left: 50%; width: 2px; height: 100%;
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 100%;
       background: var(--border-color);
       transform: translateX(-50%);
     }
-    
+
     .timeline-item {
       display: flex;
       justify-content: flex-end;
@@ -41,26 +49,46 @@
       position: relative;
       margin-bottom: var(--space-5);
     }
-    
+
     .timeline-item:nth-child(even) {
       justify-content: flex-start;
       padding-right: 0;
       padding-left: 50%;
     }
-    
+
     .timeline-content {
       width: 80%;
-      padding: var(--space-3);
+      padding: var(--space-4) var(--space-3);
       background: var(--bg-card);
-      border-radius: var(--radius-soft);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
       box-shadow: var(--shadow-soft);
       position: relative;
+      text-align: center;
+      transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out),
+        border-color 0.3s ease;
     }
-    
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .timeline-content h4 { color: var(--color-accent); margin-bottom: 6px; }
+    .timeline-content h3 { margin-bottom: 8px; }
+
+    .timeline-content p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      max-width: 34ch;
+      margin-inline: auto;
+    }
+
     .timeline-item::after {
       content: '';
       position: absolute;
-      top: 20px;
+      top: 34px;
       left: 50%;
       width: 16px;
       height: 16px;
@@ -68,19 +96,27 @@
       border-radius: 50%;
       transform: translateX(-50%);
       box-shadow: 0 0 0 4px var(--bg-primary);
+      transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
     }
-    
+
+    /* The marker on the spine reacts along with its card */
+    .timeline-item:hover::after {
+      transform: translateX(-50%) scale(1.35);
+      box-shadow: 0 0 0 4px var(--bg-primary), 0 0 0 9px var(--color-accent-soft);
+    }
+
     html[dir="rtl"] .timeline-item {
       padding-right: 0;
       padding-left: 50%;
       justify-content: flex-start;
     }
+
     html[dir="rtl"] .timeline-item:nth-child(even) {
       padding-left: 0;
       padding-right: 50%;
       justify-content: flex-end;
     }
-    
+
     /* Founders — layout comes from the shared .grid-3 utility */
     .founder-card {
       background: var(--bg-card);
@@ -93,11 +129,14 @@
       transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
     }
 
-    .founder-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .founder-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
 
     .founder-photo {
       position: relative;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 4 / 5;
       overflow: hidden;
       background: var(--bg-secondary);
     }
@@ -106,40 +145,20 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 25%;
       transition: transform 0.9s var(--ease-out);
     }
 
-    .founder-card:hover .founder-photo img { transform: scale(1.06); }
-
-    .founder-photo::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, var(--bg-card) 2%, rgba(0, 0, 0, 0.15) 55%, transparent 100%);
-    }
-
-    .founder-initials {
-      position: absolute;
-      z-index: 2;
-      bottom: -26px;
-      inset-inline-start: var(--space-3);
-      width: 62px;
-      height: 62px;
-      border-radius: 20px;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-heading);
-      font-size: 1.3rem;
-      color: #fff;
-      background-image: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
-      box-shadow: var(--shadow-glow);
-      border: 3px solid var(--bg-card);
+    .founder-card:hover .founder-photo img {
+      transform: scale(1.06);
     }
 
     .founder-body {
-      padding: calc(26px + var(--space-2)) var(--space-3) var(--space-3);
+      padding: var(--space-3);
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 6px;
       flex-grow: 1;
     }
@@ -151,7 +170,10 @@
       color: var(--color-accent);
     }
 
-    .founder-body h3 { margin: 0; font-size: 1.25rem; }
+    .founder-body h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
 
     .founder-body p {
       font-size: 0.92rem;
@@ -160,29 +182,36 @@
     }
 
     /* Only the bio absorbs the extra height, so the quotes stay aligned */
-    .founder-body > p:not(.founder-quote) { flex-grow: 1; }
+    .founder-body>p:not(.founder-quote) {
+      flex-grow: 1;
+    }
 
     .founder-quote {
       font-family: var(--font-heading);
       font-size: 0.95rem;
       line-height: 1.5;
       color: var(--text-main);
-      border-inline-start: 2px solid var(--color-accent);
-      padding-inline-start: 12px;
-      margin-top: var(--space-1);
+      margin-top: var(--space-2);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border-color);
+      width: 100%;
     }
 
     .founder-foot {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: var(--space-2);
       margin-top: var(--space-3);
       padding-top: var(--space-2);
       border-top: 1px solid var(--border-color);
     }
 
-    .founder-social { display: flex; gap: 8px; }
+    .founder-social {
+      display: flex;
+      gap: 8px;
+    }
 
     .founder-social a {
       width: 34px;
@@ -204,16 +233,48 @@
     }
 
     @media (max-width: 768px) {
-      .timeline::before { left: 20px; }
-      .timeline-item { padding-right: 0; padding-left: 50px !important; justify-content: flex-start !important; }
-      .timeline-content { width: 100%; }
-      .timeline-item::after { left: 20px; }
-      html[dir="rtl"] .timeline::before { left: auto; right: 20px; }
-      html[dir="rtl"] .timeline-item { padding-left: 0 !important; padding-right: 50px !important; justify-content: flex-start !important; }
-      html[dir="rtl"] .timeline-item::after { left: auto; right: 20px; transform: translateX(50%); }
+      .timeline::before {
+        left: 20px;
+      }
+
+      .timeline-item {
+        padding-right: 0;
+        padding-left: 50px !important;
+        justify-content: flex-start !important;
+      }
+
+      .timeline-content {
+        width: 100%;
+      }
+
+      .timeline-item::after {
+        left: 20px;
+      }
+
+      html[dir="rtl"] .timeline::before {
+        left: auto;
+        right: 20px;
+      }
+
+      html[dir="rtl"] .timeline-item {
+        padding-left: 0 !important;
+        padding-right: 50px !important;
+        justify-content: flex-start !important;
+      }
+
+      html[dir="rtl"] .timeline-item::after {
+        left: auto;
+        right: 20px;
+        transform: translateX(50%);
+      }
+
+      html[dir="rtl"] .timeline-item:hover::after {
+        transform: translateX(50%) scale(1.35);
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- HEADER (Same as index) -->
@@ -264,29 +325,34 @@
   </div>
 
   <main>
-    <section class="about-hero">
+    <div class="page-header">
       <div class="container">
-        <h1 class="animate-on-scroll delay-1">Skincare without secrets.</h1>
-        <p class="lead animate-on-scroll delay-2" style="max-width: 600px; margin: 0 auto;">We believe you have the right to know exactly what you are putting on your skin, why it's there, and what it does.</p>
+        <span class="eyebrow">Our story</span>
+        <h1>Skincare without <span class="text-gradient">secrets.</span></h1>
+        <p class="lead">We believe you have the right to know exactly what you are putting on your
+          skin, why it's there, and what it does.</p>
       </div>
-    </section>
+    </div>
 
     <!-- MISSION -->
-    <section style="background: var(--bg-secondary);">
+    <section class="mission-section">
       <div class="container">
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6);">
           <div style="flex: 1 1 400px;" class="animate-on-scroll">
-            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1287&auto=format&fit=crop" alt="Skincare texture" style="border-radius: var(--radius-soft);">
+            <img src="assets/images/mission-philosophy.jpg" alt="Glowly skincare texture" width="900" height="1000"
+              loading="lazy" style="border-radius: var(--radius-soft);">
           </div>
           <div style="flex: 1 1 400px; text-align: center;" class="animate-on-scroll delay-1">
             <h2>Our Philosophy</h2>
-            <p>At Glowly, we strip away the clinical jargon and the empty marketing promises. Our formulations are rooted in science but designed for comfort, focusing on restoring your skin's natural barrier and leaving you with a dewy, healthy glow.</p>
-            <p>Every ingredient is intentionally chosen. If it doesn't serve a clear purpose or benefit your skin's health, it doesn't make the cut.</p>
+            <p>At Glowly, we strip away the clinical jargon and the empty marketing promises. Our formulations are
+              rooted in science but designed for comfort, focusing on restoring your skin's natural barrier and leaving
+              you with a dewy, healthy glow.</p>
+            <p>Every ingredient is intentionally chosen. If it doesn't serve a clear purpose or benefit your skin's
+              health, it doesn't make the cut.</p>
           </div>
         </div>
       </div>
     </section>
-
     <!-- FOUNDERS -->
     <section>
       <div class="container">
@@ -299,15 +365,16 @@
         <div class="founders-grid grid-3">
           <article class="founder-card animate-on-scroll">
             <div class="founder-photo">
-              <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop"
-                   alt="Serums from the first Glowly formulation runs" loading="lazy">
-              <span class="founder-initials">AO</span>
+              <img src="assets/images/founder-amara-okafor.jpg" alt="Amara Okafor, Glowly co-founder and formulator"
+                width="800" height="1000" loading="lazy">
             </div>
             <div class="founder-body">
               <span class="founder-role">Co-founder &amp; Formulator</span>
               <h3>Amara Okafor</h3>
-              <p>Cosmetic chemist with a decade in lab work, and the reason every percentage on our cartons is exact.</p>
-              <p class="founder-quote">"If I can't defend an ingredient in one sentence, it doesn't belong in the formula."</p>
+              <p>Cosmetic chemist with a decade in lab work, and the reason every percentage on our cartons is exact.
+              </p>
+              <p class="founder-quote">"If I can't defend an ingredient in one sentence, it doesn't belong in the
+                formula."</p>
               <div class="founder-foot">
                 <span class="badge badge-neutral">Formulation</span>
                 <div class="founder-social">
@@ -320,9 +387,8 @@
 
           <article class="founder-card animate-on-scroll delay-1">
             <div class="founder-photo">
-              <img src="https://images.unsplash.com/photo-1611077544679-05eb82b78a2e?q=80&w=1471&auto=format&fit=crop"
-                   alt="Product samples laid out for review" loading="lazy">
-              <span class="founder-initials">LP</span>
+              <img src="assets/images/founder-lina-persson.jpg"
+                alt="Lina Persson, Glowly co-founder and head of product" width="800" height="1000" loading="lazy">
             </div>
             <div class="founder-body">
               <span class="founder-role">Co-founder &amp; Head of Product</span>
@@ -341,9 +407,8 @@
 
           <article class="founder-card animate-on-scroll delay-2">
             <div class="founder-photo">
-              <img src="https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?q=80&w=1287&auto=format&fit=crop"
-                   alt="Glowly consultation desk" loading="lazy">
-              <span class="founder-initials">RK</span>
+              <img src="assets/images/founder-rhea-kapoor.jpg" alt="Rhea Kapoor, Glowly co-founder and skin advisor"
+                width="800" height="1000" loading="lazy">
             </div>
             <div class="founder-body">
               <span class="founder-role">Co-founder &amp; Skin Advisor</span>
@@ -370,25 +435,27 @@
           <h2>Our Journey</h2>
           <p>From a kitchen experiment to a skincare movement.</p>
         </div>
-        
+
         <div class="timeline">
           <div class="timeline-item animate-on-scroll">
             <div class="timeline-content">
-              <h4 style="color: var(--color-accent); margin-bottom: 8px;">2021</h4>
+              <h4>2021</h4>
               <h3>The Idea</h3>
-              <p>Frustrated by complex labels and irritated skin, our founder set out to create a truly transparent moisturizer.</p>
+              <p>Frustrated by complex labels and irritated skin, our founder set out to create a truly transparent
+                moisturizer.</p>
             </div>
           </div>
           <div class="timeline-item animate-on-scroll delay-1">
             <div class="timeline-content">
-              <h4 style="color: var(--color-accent); margin-bottom: 8px;">2023</h4>
+              <h4>2023</h4>
               <h3>The Launch</h3>
-              <p>Glowly debuted with a core collection of 4 essentials. No fluff, just effective hydration and protection.</p>
+              <p>Glowly debuted with a core collection of 4 essentials. No fluff, just effective hydration and
+                protection.</p>
             </div>
           </div>
           <div class="timeline-item animate-on-scroll delay-2">
             <div class="timeline-content">
-              <h4 style="color: var(--color-accent); margin-bottom: 8px;">2025</h4>
+              <h4>2025</h4>
               <h3>Global Glow</h3>
               <p>We expanded our shipping internationally, bringing transparent skincare to over 20 countries.</p>
             </div>
@@ -405,7 +472,8 @@
       <div class="footer-grid">
         <div class="footer-col">
           <a href="index.html" class="logo" style="margin-bottom: var(--space-2); display: inline-block;">Glowly.</a>
-          <p class="text-muted" style="max-width: 300px;">Soft, safe, and transparent skincare designed to bring out your natural, radiant glow.</p>
+          <p class="text-muted" style="max-width: 300px;">Soft, safe, and transparent skincare designed to bring out
+            your natural, radiant glow.</p>
         </div>
         <div class="footer-col">
           <h4>Shop</h4>
@@ -426,8 +494,10 @@
         <div class="footer-col">
           <h4>Connect</h4>
           <div class="footer-links">
-            <a href="#">Instagram</a>
-            <a href="contact.html">Contact Us</a>
+            <a href="#"><i class="ph ph-instagram-logo"></i>Instagram</a>
+            <a href="#"><i class="ph ph-tiktok-logo"></i>TikTok</a>
+            <a href="#"><i class="ph ph-pinterest-logo"></i>Pinterest</a>
+            <a href="contact.html"><i class="ph ph-envelope-simple"></i>Contact Us</a>
           </div>
         </div>
       </div>
@@ -439,4 +509,5 @@
 
   <script src="assets/js/main.js"></script>
 </body>
+
 </html>

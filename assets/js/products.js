@@ -6,13 +6,20 @@
 
 // ==========================================
 // CATALOGUE
-// Images are placeholders — swap `img` for your own product shots.
+// One shot per product. The grid is rendered from here, so the `img`
+// values below are what actually appear on the page.
 // ==========================================
 const IMG = {
-  cleanser: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1287&auto=format&fit=crop',
-  serum: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop',
-  moisturizer: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=1353&auto=format&fit=crop',
-  sunscreen: 'https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=1288&auto=format&fit=crop'
+  purifyingGel:    'assets/images/product-cleanser-purifying-gel.jpg',
+  oatBalm:         'assets/images/product-cleanser-oat-milk-balm.jpg',
+  dewySerum:       'assets/images/product-serum-dewy-hydrating.jpg',
+  niacinamide:     'assets/images/product-serum-niacinamide-clarity.jpg',
+  barrierCream:    'assets/images/product-cream-barrier-repair.jpg',
+  weightlessGel:   'assets/images/product-moisturizer-weightless-gel.jpg',
+  invisibleSpf50:  'assets/images/product-sunscreen-invisible-spf50.jpg',
+  mineralGlowSpf30:'assets/images/product-sunscreen-mineral-glow-fluid.jpg',
+  // TODO: swap for a dedicated retinal shot — this is a spare serum photo
+  retinalSerum:    'assets/images/product-dewy-hydrating-serum.jpg'
 };
 
 const PRODUCTS = [
@@ -30,7 +37,7 @@ const PRODUCTS = [
     featured: 1,
     skin: ['dry', 'normal', 'sensitive', 'combination'],
     concerns: ['dryness', 'dullness'],
-    img: IMG.serum,
+    img: IMG.dewySerum,
     tint: 'rose',
     focus: '50% 45%',
     actives: [
@@ -57,7 +64,7 @@ const PRODUCTS = [
     featured: 3,
     skin: ['oily', 'combination', 'normal'],
     concerns: ['acne', 'oiliness'],
-    img: IMG.cleanser,
+    img: IMG.purifyingGel,
     tint: 'sage',
     focus: '50% 40%',
     actives: [
@@ -84,7 +91,7 @@ const PRODUCTS = [
     featured: 2,
     skin: ['dry', 'sensitive', 'combination'],
     concerns: ['dryness', 'sensitivity', 'redness'],
-    img: IMG.moisturizer,
+    img: IMG.barrierCream,
     tint: 'cream',
     focus: '50% 50%',
     actives: [
@@ -111,7 +118,7 @@ const PRODUCTS = [
     featured: 1,
     skin: ['oily', 'dry', 'normal', 'combination', 'sensitive'],
     concerns: ['pigmentation', 'sensitivity'],
-    img: IMG.sunscreen,
+    img: IMG.invisibleSpf50,
     tint: 'amber',
     focus: '50% 45%',
     actives: [
@@ -138,7 +145,7 @@ const PRODUCTS = [
     featured: 4,
     skin: ['oily', 'combination', 'normal'],
     concerns: ['acne', 'oiliness', 'pigmentation'],
-    img: IMG.serum,
+    img: IMG.niacinamide,
     tint: 'sage',
     focus: '40% 60%',
     actives: [
@@ -165,7 +172,7 @@ const PRODUCTS = [
     featured: 5,
     skin: ['dry', 'sensitive', 'normal', 'combination'],
     concerns: ['dryness', 'sensitivity'],
-    img: IMG.cleanser,
+    img: IMG.oatBalm,
     tint: 'cream',
     focus: '55% 55%',
     actives: [
@@ -192,7 +199,7 @@ const PRODUCTS = [
     featured: 6,
     skin: ['oily', 'combination', 'normal'],
     concerns: ['oiliness', 'dryness'],
-    img: IMG.moisturizer,
+    img: IMG.weightlessGel,
     tint: 'rose',
     focus: '45% 35%',
     actives: [
@@ -219,7 +226,7 @@ const PRODUCTS = [
     featured: 7,
     skin: ['dry', 'normal', 'sensitive'],
     concerns: ['pigmentation', 'dullness', 'sensitivity'],
-    img: IMG.sunscreen,
+    img: IMG.mineralGlowSpf30,
     tint: 'amber',
     focus: '55% 60%',
     actives: [
@@ -231,6 +238,33 @@ const PRODUCTS = [
     freeFrom: ['Chemical filters', 'Fragrance', 'Nano particles'],
     ph: '6.2',
     patch: 'Mineral-only — a good match for reactive or post-procedure skin.'
+  },
+  {
+    id: 'retinal-renewal-night-serum',
+    name: 'Retinal Renewal Night Serum',
+    category: 'serums',
+    categoryLabel: 'Serums',
+    tagline: 'A low-dose retinal that softens fine lines and texture while you sleep.',
+    size: '30 ml',
+    price: 46,
+    rating: 4.7,
+    reviews: 238,
+    badge: 'New',
+    featured: 3,
+    skin: ['normal', 'combination', 'oily', 'dry'],
+    concerns: ['texture', 'pigmentation', 'acne'],
+    img: IMG.retinalSerum,
+    tint: 'rose',
+    focus: '50% 42%',
+    actives: [
+      { name: 'Retinaldehyde', pct: '0.05%', role: 'Converts to retinoic acid faster than retinol, with less sting.' },
+      { name: 'Bisabolol', pct: '1%', role: 'Chamomile-derived calmer that offsets retinoid dryness.' },
+      { name: 'Squalane', pct: '8%', role: 'Cushions the actives so the barrier stays intact.' }
+    ],
+    base: 'Aqua, Squalane, Glycerin, Retinaldehyde, Bisabolol, Tocopherol, Panthenol, Hydroxyethylcellulose, Sodium Benzoate.',
+    freeFrom: ['Fragrance', 'Essential oils', 'Alcohol denat.'],
+    ph: '5.8',
+    patch: 'PM only. Start twice weekly, and wear SPF every morning alongside it.'
   }
 ];
 

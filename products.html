@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glowly | Products</title>
-  <meta name="description" content="Shop Glowly cleansers, moisturizers, serums and sunscreens. Filter by skin type, read every ingredient and percentage, and book a free consultation.">
+  <!-- Favicon: inline SVG, no extra request -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c47668'/><path d='M16 5.5c4.2 5.4 6.7 9 6.7 12.1a6.7 6.7 0 0 1-13.4 0C9.3 14.5 11.8 10.9 16 5.5z' fill='%23fdfbf7'/></svg>">
+  <meta name="theme-color" content="#c47668">
+  <meta name="description"
+    content="Shop Glowly cleansers, moisturizers, serums and sunscreens. Filter by skin type, read every ingredient and percentage, and book a free consultation.">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,9 +40,14 @@
       text-align: center;
     }
 
-    .products-hero h1 { margin-bottom: var(--space-2); }
+    .products-hero h1 {
+      margin-bottom: var(--space-2);
+    }
 
-    .products-hero .lead { max-width: 620px; margin: 0 auto; }
+    .products-hero .lead {
+      max-width: 620px;
+      margin: 0 auto;
+    }
 
     .hero-stats {
       display: flex;
@@ -62,7 +72,10 @@
       box-shadow: var(--shadow-xs);
     }
 
-    .hero-stat i { color: var(--color-accent); font-size: 1.05rem; }
+    .hero-stat i {
+      color: var(--color-accent);
+      font-size: 1.05rem;
+    }
 
     /* --- Category rail --- */
     .category-rail {
@@ -78,13 +91,15 @@
       text-align: left;
       border-radius: var(--radius-md);
       overflow: hidden;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-soft);
       transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
     }
 
-    html[dir="rtl"] .category-jump { text-align: right; }
+    html[dir="rtl"] .category-jump {
+      text-align: right;
+    }
 
     .category-jump img {
       width: 100%;
@@ -97,11 +112,18 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(38, 24, 20, 0.82) 0%, rgba(38, 24, 20, 0.15) 55%, transparent 100%);
+      /* Only as deep as the label needs — the photo stays visible above it */
+      background: linear-gradient(to top, rgba(38, 24, 20, 0.78) 0%, rgba(38, 24, 20, 0.1) 38%, transparent 100%);
     }
 
-    .category-jump:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
-    .category-jump:hover img { transform: scale(1.07); }
+    .category-jump:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .category-jump:hover img {
+      transform: scale(1.07);
+    }
 
     .category-jump .cat-body {
       position: absolute;
@@ -194,7 +216,9 @@
       scrollbar-width: none;
     }
 
-    .category-tabs::-webkit-scrollbar { display: none; }
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
 
     .category-tab {
       padding: 9px 18px;
@@ -205,7 +229,9 @@
       transition: var(--transition);
     }
 
-    .category-tab:hover { color: var(--text-main); }
+    .category-tab:hover {
+      color: var(--text-main);
+    }
 
     .category-tab.active {
       background: var(--bg-card);
@@ -284,7 +310,10 @@
       font-size: 0.82rem;
     }
 
-    .active-filter:hover { background: var(--color-accent); color: #fff; }
+    .active-filter:hover {
+      background: var(--color-accent);
+      color: #fff;
+    }
 
     .active-filter.clear-all {
       background: transparent;
@@ -292,7 +321,10 @@
       color: var(--text-muted);
     }
 
-    .active-filter.clear-all:hover { color: var(--text-main); background: var(--bg-secondary); }
+    .active-filter.clear-all:hover {
+      color: var(--text-main);
+      background: var(--bg-secondary);
+    }
 
     /* --- Grid --- */
     .products-grid {
@@ -303,24 +335,8 @@
     }
 
     /* --- Card extras --- */
-    .product-img-wrapper::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      mix-blend-mode: multiply;
-      opacity: 0.28;
-      pointer-events: none;
-      transition: opacity 0.5s ease;
-    }
-
-    .product-card:hover .product-img-wrapper::after { opacity: 0.12; }
-
-    .tint-rose::after   { background: linear-gradient(150deg, #f6ded7, #e9c3ba); }
-    .tint-sage::after   { background: linear-gradient(150deg, #e3ebe1, #c8d7c5); }
-    .tint-cream::after  { background: linear-gradient(150deg, #f8efe2, #ecd9c2); }
-    .tint-amber::after  { background: linear-gradient(150deg, #fbeed8, #f2d9ae); }
-
-    [data-theme="dark"] .product-img-wrapper::after { mix-blend-mode: soft-light; opacity: 0.4; }
+    /* The .tint-* classes are still emitted by products.js but no longer
+       paint a wash — the real product photography carries its own colour. */
 
     .product-badge {
       position: absolute;
@@ -355,7 +371,9 @@
 
     .product-card .product-tag,
     .product-card .product-title,
-    .product-card .product-desc { padding-inline: 6px; }
+    .product-card .product-desc {
+      padding-inline: 6px;
+    }
 
     .product-rating {
       display: flex;
@@ -367,8 +385,14 @@
       padding-inline: 6px;
     }
 
-    .product-rating .stars { color: #d8a24a; letter-spacing: 1px; }
-    .text-faint { color: var(--text-faint); }
+    .product-rating .stars {
+      color: #d8a24a;
+      letter-spacing: 1px;
+    }
+
+    .text-faint {
+      color: var(--text-faint);
+    }
 
     .skin-pill-row {
       display: flex;
@@ -409,7 +433,9 @@
       width: 100%;
     }
 
-    html[dir="rtl"] .ingredient-accordion { text-align: right; }
+    html[dir="rtl"] .ingredient-accordion {
+      text-align: right;
+    }
 
     .accordion-toggle {
       width: 100%;
@@ -429,11 +455,22 @@
       gap: 8px;
     }
 
-    .accordion-toggle span i { color: var(--color-accent); font-size: 1.05rem; }
-    .accordion-toggle:hover { color: var(--color-accent); }
+    .accordion-toggle span i {
+      color: var(--color-accent);
+      font-size: 1.05rem;
+    }
 
-    .accordion-toggle > i.ph-caret-down { transition: transform 0.35s var(--ease-out); }
-    .accordion-toggle.active > i.ph-caret-down { transform: rotate(180deg); }
+    .accordion-toggle:hover {
+      color: var(--color-accent);
+    }
+
+    .accordion-toggle>i.ph-caret-down {
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .accordion-toggle.active>i.ph-caret-down {
+      transform: rotate(180deg);
+    }
 
     .accordion-content {
       max-height: 0;
@@ -455,9 +492,15 @@
       margin: var(--space-2) 0 8px;
     }
 
-    .ingredient-label:first-child { margin-top: 0; }
+    .ingredient-label:first-child {
+      margin-top: 0;
+    }
 
-    .ingredient-list { display: flex; flex-direction: column; gap: 10px; }
+    .ingredient-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
     .ingredient-row {
       background: var(--bg-secondary);
@@ -472,7 +515,11 @@
       gap: 10px;
     }
 
-    .ingredient-name { font-weight: 600; color: var(--text-main); font-size: 0.85rem; }
+    .ingredient-name {
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 0.85rem;
+    }
 
     .ingredient-pct {
       font-size: 0.72rem;
@@ -490,7 +537,11 @@
       font-size: 0.8rem;
     }
 
-    .free-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .free-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
 
     .free-chip {
       display: inline-flex;
@@ -512,8 +563,16 @@
       line-height: 1.45;
     }
 
-    .ingredient-meta span { display: flex; gap: 7px; align-items: flex-start; }
-    .ingredient-meta i { color: var(--color-accent); margin-top: 2px; }
+    .ingredient-meta span {
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    .ingredient-meta i {
+      color: var(--color-accent);
+      margin-top: 2px;
+    }
 
     .inci-text {
       font-size: 0.75rem;
@@ -555,7 +614,11 @@
       align-items: center;
     }
 
-    .promise-list { display: flex; flex-direction: column; gap: var(--space-3); }
+    .promise-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
 
     .promise {
       display: flex;
@@ -569,7 +632,10 @@
       transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
     }
 
-    .promise:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+    .promise:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
 
     .promise-icon {
       flex-shrink: 0;
@@ -583,8 +649,15 @@
       font-size: 1.3rem;
     }
 
-    .promise h4 { margin-bottom: 4px; }
-    .promise p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+    .promise h4 {
+      margin-bottom: 4px;
+    }
+
+    .promise p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
 
     /* --- Consultation --- */
     .consult-wrap {
@@ -619,32 +692,67 @@
       text-align: left;
     }
 
-    .consult-point i { color: var(--color-sage); font-size: 1.15rem; margin-top: 2px; }
+    .consult-point i {
+      color: var(--color-sage);
+      font-size: 1.15rem;
+      margin-top: 2px;
+    }
 
     /* --- Modal form product field --- */
-    #enquiryProduct { background: var(--bg-secondary); cursor: not-allowed; }
+    #enquiryProduct {
+      background: var(--bg-secondary);
+      cursor: not-allowed;
+    }
 
     /* --- Responsive --- */
     @media (max-width: 1024px) {
+
       /* The toolbar is too tall to pin under the fixed header on small screens. */
-      .toolbar { position: static; }
-      .category-rail { grid-template-columns: repeat(2, 1fr); }
+      .toolbar {
+        position: static;
+      }
+
+      .category-rail {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 768px) {
+
       .transparency-grid,
-      .consult-wrap { grid-template-columns: 1fr; gap: var(--space-5); }
+      .consult-wrap {
+        grid-template-columns: 1fr;
+        gap: var(--space-5);
+      }
     }
 
     @media (max-width: 640px) {
-      .toolbar { padding: var(--space-2); border-radius: var(--radius-md); }
-      .toolbar-select { flex: 1 1 100%; }
-      .filter-label { flex: 1 1 100%; margin-bottom: 2px; }
-      .products-grid { grid-template-columns: 1fr; }
-      .hero-stat { font-size: 0.8rem; padding: 8px 14px; }
+      .toolbar {
+        padding: var(--space-2);
+        border-radius: var(--radius-md);
+      }
+
+      .toolbar-select {
+        flex: 1 1 100%;
+      }
+
+      .filter-label {
+        flex: 1 1 100%;
+        margin-bottom: 2px;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stat {
+        font-size: 0.8rem;
+        padding: 8px 14px;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- HEADER -->
@@ -719,7 +827,7 @@
         <span class="eyebrow">The full collection</span>
         <h1>Skincare you can<br><span class="text-gradient">read the label on</span></h1>
         <p class="lead">
-          Eight considered formulas across cleansers, moisturizers, serums and sunscreens —
+          Nine considered formulas across cleansers, moisturizers, serums and sunscreens —
           every active listed with its exact percentage and why it's in the bottle.
         </p>
 
@@ -743,7 +851,7 @@
 
         <div class="category-rail animate-on-scroll delay-1">
           <button class="category-jump" data-category="cleansers" aria-label="Filter by cleansers">
-            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1287&auto=format&fit=crop" alt="Cleansers">
+            <img src="assets/images/rail-cleansers.jpg" alt="Cleansers" width="400" height="400" loading="lazy">
             <span class="cat-body">
               <span class="cat-name">Cleansers</span>
               <span class="cat-count"><i class="ph ph-drop"></i> 2 products</span>
@@ -751,7 +859,7 @@
           </button>
 
           <button class="category-jump" data-category="moisturizers" aria-label="Filter by moisturizers">
-            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=1353&auto=format&fit=crop" alt="Moisturizers">
+            <img src="assets/images/rail-moisturizers.jpg" alt="Moisturizers" width="400" height="400" loading="lazy">
             <span class="cat-body">
               <span class="cat-name">Moisturizers</span>
               <span class="cat-count"><i class="ph ph-cloud"></i> 2 products</span>
@@ -759,15 +867,15 @@
           </button>
 
           <button class="category-jump" data-category="serums" aria-label="Filter by serums">
-            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop" alt="Serums">
+            <img src="assets/images/rail-serums.jpg" alt="Serums" width="400" height="400" loading="lazy">
             <span class="cat-body">
               <span class="cat-name">Serums</span>
-              <span class="cat-count"><i class="ph ph-sparkle"></i> 2 products</span>
+              <span class="cat-count"><i class="ph ph-sparkle"></i> 3 products</span>
             </span>
           </button>
 
           <button class="category-jump" data-category="sunscreens" aria-label="Filter by sunscreens">
-            <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=1288&auto=format&fit=crop" alt="Sunscreens">
+            <img src="assets/images/rail-sunscreens.jpg" alt="Sunscreens" width="400" height="400" loading="lazy">
             <span class="cat-body">
               <span class="cat-name">Sunscreens</span>
               <span class="cat-count"><i class="ph ph-sun"></i> 2 products</span>
@@ -786,8 +894,8 @@
           <div class="toolbar-top">
             <div class="search-field">
               <i class="ph ph-magnifying-glass"></i>
-              <input type="search" id="productSearch" class="form-control"
-                     placeholder="Search products or ingredients…" aria-label="Search products">
+              <input type="search" id="productSearch" class="form-control" placeholder="Search products or ingredients…"
+                aria-label="Search products">
             </div>
 
             <div class="toolbar-select">
@@ -800,6 +908,7 @@
                 <option value="redness">Redness</option>
                 <option value="sensitivity">Sensitivity</option>
                 <option value="dullness">Dullness</option>
+                <option value="texture">Texture</option>
               </select>
             </div>
 
@@ -813,7 +922,8 @@
             </div>
           </div>
 
-          <div class="category-tabs" role="tablist" aria-label="Product categories" style="margin-bottom: var(--space-3);">
+          <div class="category-tabs" role="tablist" aria-label="Product categories"
+            style="margin-bottom: var(--space-3);">
             <button class="category-tab active" data-category="all">All products</button>
             <button class="category-tab" data-category="cleansers">Cleansers</button>
             <button class="category-tab" data-category="moisturizers">Moisturizers</button>
@@ -834,7 +944,7 @@
 
         <!-- Results summary -->
         <div class="result-row">
-          <span id="resultCount">8 products</span>
+          <span id="resultCount">9 products</span>
           <div class="active-filter-row" id="activeFilters"></div>
         </div>
 
@@ -856,7 +966,8 @@
             <i class="ph ph-warning"></i>
             <h3>JavaScript is switched off</h3>
             <p class="text-muted">The catalogue and filters need JavaScript. Please enable it, or
-              <a href="contact.html" class="link-arrow">contact us for the full product list</a>.</p>
+              <a href="contact.html" class="link-arrow">contact us for the full product list</a>.
+            </p>
           </div>
         </noscript>
       </div>
@@ -866,7 +977,8 @@
     <section class="transparency">
       <div class="container">
         <div class="transparency-grid">
-          <div class="animate-on-scroll" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+          <div class="animate-on-scroll"
+            style="text-align: center; display: flex; flex-direction: column; align-items: center;">
             <span class="eyebrow" style="justify-content: center;">Ingredient transparency</span>
             <h2>No proprietary blends.<br>No hidden fragrance.</h2>
             <p class="lead" style="margin-top: var(--space-3);">
@@ -874,7 +986,8 @@
               and what that active is actually doing on your skin. If we can't justify an ingredient,
               it doesn't make the formula.
             </p>
-            <div style="margin-top: var(--space-4); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+            <div
+              style="margin-top: var(--space-4); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
               <span class="badge"><i class="ph ph-seal-check"></i> Dermatologist reviewed</span>
               <span class="badge badge-sage"><i class="ph ph-leaf"></i> Vegan formulas</span>
               <span class="badge badge-neutral"><i class="ph ph-recycle"></i> Refillable packaging</span>
@@ -920,19 +1033,24 @@
       <div class="container">
         <div class="consult-wrap">
 
-          <div class="animate-on-scroll" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+          <div class="animate-on-scroll"
+            style="text-align: center; display: flex; flex-direction: column; align-items: center;">
             <span class="eyebrow" style="justify-content: center;">Free consultation</span>
             <h2>Not sure where to start?</h2>
             <p class="lead" style="margin-top: var(--space-3); max-width: 600px;">
-              Tell us about your skin and one of our advisors will build a routine from the eight
+              Tell us about your skin and one of our advisors will build a routine from the nine
               products above — including what to use when, and what to skip.
             </p>
 
             <div class="consult-points">
-              <div class="consult-point"><i class="ph ph-check-circle"></i> A written AM and PM routine, in order of application</div>
-              <div class="consult-point"><i class="ph ph-check-circle"></i> Honest advice on what you don't need to buy</div>
-              <div class="consult-point"><i class="ph ph-check-circle"></i> Ingredient conflicts flagged before you layer them</div>
-              <div class="consult-point"><i class="ph ph-check-circle"></i> A reply within two working days, no obligation</div>
+              <div class="consult-point"><i class="ph ph-check-circle"></i> A written AM and PM routine, in order of
+                application</div>
+              <div class="consult-point"><i class="ph ph-check-circle"></i> Honest advice on what you don't need to buy
+              </div>
+              <div class="consult-point"><i class="ph ph-check-circle"></i> Ingredient conflicts flagged before you
+                layer them</div>
+              <div class="consult-point"><i class="ph ph-check-circle"></i> A reply within two working days, no
+                obligation</div>
             </div>
           </div>
 
@@ -947,7 +1065,8 @@
               </div>
               <div class="form-group">
                 <label class="form-label" for="cEmail">Email</label>
-                <input type="email" id="cEmail" name="email" class="form-control" placeholder="you@example.com" required>
+                <input type="email" id="cEmail" name="email" class="form-control" placeholder="you@example.com"
+                  required>
                 <span class="error-message">Please enter a valid email address.</span>
               </div>
             </div>
@@ -955,11 +1074,16 @@
             <div class="form-group">
               <span class="form-label">Your skin type</span>
               <div class="choice-group">
-                <label class="choice"><input type="radio" name="skinType" value="oily"><span><i class="ph ph-drop"></i> Oily</span></label>
-                <label class="choice"><input type="radio" name="skinType" value="dry"><span><i class="ph ph-wind"></i> Dry</span></label>
-                <label class="choice"><input type="radio" name="skinType" value="combination"><span><i class="ph ph-circle-half"></i> Combination</span></label>
-                <label class="choice"><input type="radio" name="skinType" value="sensitive"><span><i class="ph ph-feather"></i> Sensitive</span></label>
-                <label class="choice"><input type="radio" name="skinType" value="normal"><span><i class="ph ph-smiley"></i> Normal</span></label>
+                <label class="choice"><input type="radio" name="skinType" value="oily"><span><i class="ph ph-drop"></i>
+                    Oily</span></label>
+                <label class="choice"><input type="radio" name="skinType" value="dry"><span><i class="ph ph-wind"></i>
+                    Dry</span></label>
+                <label class="choice"><input type="radio" name="skinType" value="combination"><span><i
+                      class="ph ph-circle-half"></i> Combination</span></label>
+                <label class="choice"><input type="radio" name="skinType" value="sensitive"><span><i
+                      class="ph ph-feather"></i> Sensitive</span></label>
+                <label class="choice"><input type="radio" name="skinType" value="normal"><span><i
+                      class="ph ph-smiley"></i> Normal</span></label>
               </div>
             </div>
 
@@ -967,17 +1091,23 @@
               <span class="form-label">What would you like to work on?</span>
               <div class="choice-group">
                 <label class="choice"><input type="checkbox" name="concerns" value="acne"><span>Breakouts</span></label>
-                <label class="choice"><input type="checkbox" name="concerns" value="dryness"><span>Dryness</span></label>
-                <label class="choice"><input type="checkbox" name="concerns" value="pigmentation"><span>Dark spots</span></label>
-                <label class="choice"><input type="checkbox" name="concerns" value="redness"><span>Redness</span></label>
-                <label class="choice"><input type="checkbox" name="concerns" value="dullness"><span>Dullness</span></label>
-                <label class="choice"><input type="checkbox" name="concerns" value="texture"><span>Texture</span></label>
+                <label class="choice"><input type="checkbox" name="concerns"
+                    value="dryness"><span>Dryness</span></label>
+                <label class="choice"><input type="checkbox" name="concerns" value="pigmentation"><span>Dark
+                    spots</span></label>
+                <label class="choice"><input type="checkbox" name="concerns"
+                    value="redness"><span>Redness</span></label>
+                <label class="choice"><input type="checkbox" name="concerns"
+                    value="dullness"><span>Dullness</span></label>
+                <label class="choice"><input type="checkbox" name="concerns"
+                    value="texture"><span>Texture</span></label>
               </div>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="cRoutine">Your current routine</label>
-              <textarea id="cRoutine" class="form-control" placeholder="What are you using at the moment, and how does your skin react to it?"></textarea>
+              <textarea id="cRoutine" class="form-control"
+                placeholder="What are you using at the moment, and how does your skin react to it?"></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block">
@@ -1035,11 +1165,12 @@
         <div class="form-group">
           <label class="form-label" for="eMessage">Your question</label>
           <textarea id="eMessage" class="form-control" style="min-height: 110px;"
-                    placeholder="e.g. Can I use this with my retinol?" required></textarea>
+            placeholder="e.g. Can I use this with my retinol?" required></textarea>
           <span class="error-message">Let us know what you'd like to ask.</span>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block">Send enquiry <i class="ph ph-paper-plane-tilt"></i></button>
+        <button type="submit" class="btn btn-primary btn-block">Send enquiry <i
+            class="ph ph-paper-plane-tilt"></i></button>
       </form>
     </div>
   </div>
@@ -1103,4 +1234,5 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/products.js"></script>
 </body>
+
 </html>

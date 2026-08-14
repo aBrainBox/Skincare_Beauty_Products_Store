@@ -717,16 +717,20 @@ html[dir="rtl"] .drawer.active {
 /* =========================================================
   PAGE HEADER (inner pages)
 ========================================================= */
+/* Shared inner-page hero — same treatment as the products page hero. */
 .page-header {
   padding: calc(76px + var(--space-6)) 0 var(--space-6);
   text-align: center;
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(46rem 26rem at 50% -30%, var(--color-accent-soft), transparent 70%),
+    radial-gradient(44rem 26rem at 20% -20%, var(--color-accent-soft), transparent 65%),
+    radial-gradient(38rem 24rem at 88% 10%, var(--color-sage-soft), transparent 65%),
     var(--bg-secondary);
   border-bottom: 1px solid var(--border-color);
 }
+
+.page-header .eyebrow { justify-content: center; }
 
 .page-header h1 { margin-bottom: var(--space-2); }
 
@@ -878,7 +882,20 @@ footer {
   color: var(--text-muted);
   font-size: 0.93rem;
   width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
 }
+
+/* Optional leading icon (used in the Connect column) */
+.footer-links a i {
+  font-size: 1.05rem;
+  color: var(--color-accent);
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.footer-links a:hover i { transform: scale(1.15); }
 
 .footer-links a:hover {
   color: var(--color-accent);
@@ -1148,6 +1165,53 @@ textarea.form-control { resize: vertical; min-height: 130px; }
 .modal-close:hover { background: var(--color-accent-soft); color: var(--color-accent); }
 
 /* =========================================================
+  BACK TO TOP
+  Injected by main.js, so every page gets it without markup.
+========================================================= */
+.back-to-top {
+  position: fixed;
+  bottom: var(--space-3);
+  inset-inline-end: var(--space-3);
+  z-index: 900;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  color: #fff;
+  background-image: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
+  box-shadow: var(--shadow-glow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.9);
+  transition: opacity 0.35s var(--ease-out), visibility 0.35s,
+              transform 0.35s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.back-to-top.show:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 18px 36px -12px rgba(196, 118, 104, 0.55);
+}
+
+.back-to-top:active { transform: translateY(0) scale(0.96); }
+
+@media (max-width: 480px) {
+  .back-to-top {
+    width: 44px;
+    height: 44px;
+    bottom: var(--space-2);
+    inset-inline-end: var(--space-2);
+  }
+}
+
+/* =========================================================
   ANIMATIONS
 ========================================================= */
 .animate-on-scroll { opacity: 0; }
@@ -1253,9 +1317,10 @@ textarea.form-control { resize: vertical; min-height: 130px; }
 
   .form-row { grid-template-columns: 1fr; }
 
+  /* Stays 2x2 here — a single column pushed the footer far too tall. */
   .footer-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4) var(--space-3);
   }
 
   .footer-bottom { justify-content: center; text-align: center; }
@@ -1264,6 +1329,9 @@ textarea.form-control { resize: vertical; min-height: 130px; }
 @media (max-width: 480px) {
   .btn { padding: 13px 24px; }
   .modal { padding: var(--space-3); }
+
+  /* Only stack once two columns would be too narrow to read */
+  .footer-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 360px) {

@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glowly | Skincare &amp; Beauty Products Store</title>
-  <meta name="description" content="Glowly is a premium skincare & beauty products store focusing on soft, radiant, and skin-first ingredients.">
+  <!-- Favicon: inline SVG, no extra request -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c47668'/><path d='M16 5.5c4.2 5.4 6.7 9 6.7 12.1a6.7 6.7 0 0 1-13.4 0C9.3 14.5 11.8 10.9 16 5.5z' fill='%23fdfbf7'/></svg>">
+  <meta name="theme-color" content="#c47668">
+  <meta name="description"
+    content="Glowly is a premium skincare & beauty products store focusing on soft, radiant, and skin-first ingredients.">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +48,9 @@
       text-align: center;
     }
 
-    .hero-content h1 { margin-bottom: var(--space-3); }
+    .hero-content h1 {
+      margin-bottom: var(--space-3);
+    }
 
     .hero-actions {
       display: flex;
@@ -71,10 +78,15 @@
       color: var(--text-muted);
     }
 
-    .trust-item i { color: var(--color-accent); font-size: 1.2rem; }
+    .trust-item i {
+      color: var(--color-accent);
+      font-size: 1.2rem;
+    }
 
     /* Hero visual */
-    .hero-visual { position: relative; }
+    .hero-visual {
+      position: relative;
+    }
 
     .hero-frame {
       position: relative;
@@ -85,7 +97,11 @@
       border: 1px solid var(--border-color);
     }
 
-    .hero-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
     .hero-chip {
       position: absolute;
@@ -103,20 +119,37 @@
       font-size: 0.85rem;
     }
 
-    .hero-chip strong { display: block; font-weight: 600; color: var(--text-main); }
-    .hero-chip span { color: var(--text-muted); font-size: 0.78rem; }
+    .hero-chip strong {
+      display: block;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .hero-chip span {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
 
     .hero-chip i {
-      width: 38px; height: 38px;
-      display: grid; place-items: center;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
       border-radius: 12px;
       background: var(--color-accent-soft);
       color: var(--color-accent);
       font-size: 1.2rem;
     }
 
-    .chip-top { top: 8%; inset-inline-start: -6%; }
-    .chip-bottom { bottom: 8%; inset-inline-end: -6%; }
+    .chip-top {
+      top: 8%;
+      inset-inline-start: -6%;
+    }
+
+    .chip-bottom {
+      bottom: 8%;
+      inset-inline-end: -6%;
+    }
 
     /* Marquee trust bar */
     .marquee {
@@ -144,15 +177,25 @@
       white-space: nowrap;
     }
 
-    .marquee-item i { color: var(--color-accent); font-size: 1.05rem; }
+    .marquee-item i {
+      color: var(--color-accent);
+      font-size: 1.05rem;
+    }
 
     @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .marquee-track { animation: none; }
+      .marquee-track {
+        animation: none;
+      }
     }
 
     /* Categories */
@@ -173,7 +216,10 @@
       transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
     }
 
-    .category-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+    .category-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
 
     .category-card img {
       width: 100%;
@@ -189,7 +235,9 @@
       background: linear-gradient(to top, rgba(38, 24, 20, 0.85) 0%, rgba(38, 24, 20, 0.1) 55%, transparent 100%);
     }
 
-    .category-card:hover img { transform: scale(1.07); }
+    .category-card:hover img {
+      transform: scale(1.07);
+    }
 
     .category-content {
       position: absolute;
@@ -208,7 +256,7 @@
 
     .category-content p {
       font-size: 0.8rem;
-      color: rgba(255,255,255,0.78);
+      color: rgba(255, 255, 255, 0.78);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -240,11 +288,14 @@
       transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
     }
 
-    .ingredient-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .ingredient-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
 
     .ingredient-photo {
       position: relative;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
       background: var(--bg-secondary);
     }
@@ -256,16 +307,13 @@
       transition: transform 0.9s var(--ease-out);
     }
 
-    .ingredient-item:hover .ingredient-photo img { transform: scale(1.06); }
-
-    .ingredient-photo::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, var(--bg-card) 2%, rgba(0, 0, 0, 0) 60%);
+    .ingredient-item:hover .ingredient-photo img {
+      transform: scale(1.06);
     }
 
-    .ingredient-body { padding: 0 var(--space-3) var(--space-4); }
+    .ingredient-body {
+      padding: 0 var(--space-3) var(--space-4);
+    }
 
     .ingredient-icon {
       position: relative;
@@ -283,9 +331,13 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .ingredient-item p { font-size: 0.92rem; }
+    .ingredient-item p {
+      font-size: 0.92rem;
+    }
 
-    .ingredient-item .badge { margin-top: var(--space-3); }
+    .ingredient-item .badge {
+      margin-top: var(--space-3);
+    }
 
     /* Steps */
     .routine-grid {
@@ -304,11 +356,14 @@
       transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
     }
 
-    .routine-step:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .routine-step:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
 
     .routine-photo {
       position: relative;
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
       background: var(--bg-secondary);
     }
@@ -320,13 +375,16 @@
       transition: transform 0.9s var(--ease-out);
     }
 
-    .routine-step:hover .routine-photo img { transform: scale(1.06); }
+    .routine-step:hover .routine-photo img {
+      transform: scale(1.06);
+    }
 
+    /* Kept only as far up as the numeral needs for legibility. */
     .routine-photo::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(38, 24, 20, 0.72), transparent 65%);
+      background: linear-gradient(to top, rgba(38, 24, 20, 0.62), transparent 38%);
     }
 
     .routine-photo .step-num {
@@ -341,14 +399,18 @@
       line-height: 1;
     }
 
-    .routine-photo .step-num::before { content: '0' counter(step); }
+    .routine-photo .step-num::before {
+      content: '0' counter(step);
+    }
 
     .routine-body {
       padding: var(--space-3);
       text-align: center;
     }
 
-    .routine-step h4 { margin-bottom: 6px; }
+    .routine-step h4 {
+      margin-bottom: 6px;
+    }
 
     .routine-step p {
       font-size: 0.9rem;
@@ -372,9 +434,16 @@
       transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
     }
 
-    .testimonial-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
 
-    .stars { color: #d8a24a; letter-spacing: 2px; font-size: 0.95rem; }
+    .stars {
+      color: #d8a24a;
+      letter-spacing: 2px;
+      font-size: 0.95rem;
+    }
 
     .testimonial-card blockquote {
       font-family: var(--font-heading);
@@ -406,8 +475,15 @@
       flex-shrink: 0;
     }
 
-    .reviewer p { margin: 0; font-size: 0.9rem; }
-    .reviewer small { color: var(--text-faint); font-size: 0.78rem; }
+    .reviewer p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .reviewer small {
+      color: var(--text-faint);
+      font-size: 0.78rem;
+    }
 
     .testimonial-product {
       width: 100%;
@@ -429,7 +505,9 @@
       flex-shrink: 0;
     }
 
-    .testimonial-product span { display: block; }
+    .testimonial-product span {
+      display: block;
+    }
 
     .testimonial-product .tp-label {
       font-size: 0.68rem;
@@ -472,7 +550,9 @@
       text-align: center;
     }
 
-    .finder-controls .choice-group { justify-content: center; }
+    .finder-controls .choice-group {
+      justify-content: center;
+    }
 
     .finder-q {
       font-size: 0.72rem;
@@ -483,7 +563,9 @@
       margin-bottom: 10px;
     }
 
-    .finder-controls .choice-group { margin-bottom: var(--space-4); }
+    .finder-controls .choice-group {
+      margin-bottom: var(--space-4);
+    }
 
     .finder-total {
       background: var(--bg-secondary);
@@ -500,7 +582,10 @@
       line-height: 1.1;
     }
 
-    .finder-total small { color: var(--text-faint); font-size: 0.78rem; }
+    .finder-total small {
+      color: var(--text-faint);
+      font-size: 0.78rem;
+    }
 
     #routineSummary {
       color: var(--text-muted);
@@ -509,7 +594,9 @@
       text-align: center;
     }
 
-    #routineSummary strong { color: var(--color-accent); }
+    #routineSummary strong {
+      color: var(--color-accent);
+    }
 
     .routine-result {
       display: grid;
@@ -530,13 +617,26 @@
       transition: border-color 0.3s ease, transform 0.3s var(--ease-out);
     }
 
-    .routine-card:hover { border-color: var(--color-accent); transform: translateY(-3px); }
+    .routine-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-3px);
+    }
 
-    .routine-card.pop-in { animation: popIn 0.5s var(--ease-out) both; animation-delay: var(--card-delay, 0ms); }
+    .routine-card.pop-in {
+      animation: popIn 0.5s var(--ease-out) both;
+      animation-delay: var(--card-delay, 0ms);
+    }
 
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .routine-card-head {
@@ -547,9 +647,11 @@
     }
 
     .routine-step-icon {
-      width: 34px; height: 34px;
+      width: 34px;
+      height: 34px;
       border-radius: 11px;
-      display: grid; place-items: center;
+      display: grid;
+      place-items: center;
       background: var(--color-accent-soft);
       color: var(--color-accent);
       flex-shrink: 0;
@@ -590,7 +692,9 @@
       overflow: hidden;
     }
 
-    .routine-card .badge { align-self: center; }
+    .routine-card .badge {
+      align-self: center;
+    }
 
     .routine-card-foot {
       width: 100%;
@@ -624,33 +728,70 @@
     /* Side by side but tight: pull the floating chips back in so they
        don't clip against the viewport edge. */
     @media (min-width: 1024px) and (max-width: 1200px) {
+
       /* Drop the 100vh stretch here — it was padding the hero out with
          empty space above and below the content. */
       .hero-home {
         min-height: auto;
         padding: calc(76px + var(--space-4)) 0 var(--space-5);
       }
-      .hero-grid { gap: var(--space-4); }
-      .hero-frame { aspect-ratio: 5 / 6; }
-      .chip-top { inset-inline-start: -2%; }
-      .chip-bottom { inset-inline-end: -2%; }
+
+      .hero-grid {
+        gap: var(--space-4);
+      }
+
+      .hero-frame {
+        aspect-ratio: 5 / 6;
+      }
+
+      .chip-top {
+        inset-inline-start: -2%;
+      }
+
+      .chip-bottom {
+        inset-inline-end: -2%;
+      }
     }
 
     /* The hero stays two-up at 1024 and only stacks below it —
        text first, image underneath, which is the DOM order already. */
     @media (max-width: 1023px) {
-      .hero-grid { grid-template-columns: 1fr; gap: var(--space-5); }
-      .hero-home { min-height: auto; padding-top: calc(76px + var(--space-5)); }
-      .hero-visual { max-width: 420px; margin-inline: auto; width: 100%; }
-      .chip-top { inset-inline-start: 4%; }
-      .chip-bottom { inset-inline-end: 4%; }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-5);
+      }
+
+      .hero-home {
+        min-height: auto;
+        padding-top: calc(76px + var(--space-5));
+      }
+
+      .hero-visual {
+        max-width: 420px;
+        margin-inline: auto;
+        width: 100%;
+      }
+
+      .chip-top {
+        inset-inline-start: 4%;
+      }
+
+      .chip-bottom {
+        inset-inline-end: 4%;
+      }
     }
 
     @media (max-width: 1024px) {
-      .categories-grid,
-      .routine-grid { grid-template-columns: repeat(2, 1fr); }
 
-      .finder-panel { grid-template-columns: 1fr; }
+      .categories-grid,
+      .routine-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .finder-panel {
+        grid-template-columns: 1fr;
+      }
+
       .finder-controls {
         border-inline-end: none;
         border-bottom: 1px solid var(--border-color);
@@ -660,15 +801,47 @@
     }
 
     @media (max-width: 560px) {
+
       .categories-grid,
-      .routine-grid { grid-template-columns: 1fr; }
-      .routine-result { grid-template-columns: 1fr; }
-      .finder-panel { padding: var(--space-3); border-radius: var(--radius-lg); }
-      .hero-chip { display: none; }
-      .brand-story { padding: var(--space-6) var(--space-3); border-radius: var(--radius-lg); }
+      .routine-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .routine-result {
+        grid-template-columns: 1fr;
+      }
+
+      .finder-panel {
+        padding: var(--space-3);
+        border-radius: var(--radius-lg);
+      }
+
+      /* Chips drop out of the frame and stack under the image rather than
+         being hidden — they carry the proof points. */
+      .hero-visual {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .hero-chip {
+        position: static;
+        width: 100%;
+        margin-top: var(--space-2);
+        background: var(--bg-card);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: var(--shadow-soft);
+        animation: none;
+      }
+
+      .brand-story {
+        padding: var(--space-6) var(--space-3);
+        border-radius: var(--radius-lg);
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- HEADER -->
@@ -737,9 +910,14 @@
 
   <main>
     <!-- HERO -->
+
     <section class="hero-home">
-      <div class="aura float-anim" style="width: 380px; height: 380px; background: var(--color-accent); opacity: 0.16; top: -6%; inset-inline-end: -4%;"></div>
-      <div class="aura" style="width: 320px; height: 320px; background: var(--color-sage); opacity: 0.14; bottom: -10%; inset-inline-start: -8%;"></div>
+      <div class="aura float-anim"
+        style="width: 380px; height: 380px; background: var(--color-accent); opacity: 0.16; top: -6%; inset-inline-end: -4%;">
+      </div>
+      <div class="aura"
+        style="width: 320px; height: 320px; background: var(--color-sage); opacity: 0.14; bottom: -10%; inset-inline-start: -8%;">
+      </div>
 
       <div class="container">
         <div class="hero-grid">
@@ -774,8 +952,8 @@
 
           <div class="hero-visual animate-on-scroll delay-2">
             <div class="hero-frame">
-              <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop"
-                   alt="Glowly serum bottle on a soft cream backdrop">
+              <img src="assets/images/hero-dewy-serum-with-box.jpg"
+                alt="Glowly serum bottle and box on a soft cream backdrop" width="1000" height="1250" loading="eager">
             </div>
 
             <div class="hero-chip chip-top float-anim">
@@ -797,6 +975,7 @@
         </div>
       </div>
     </section>
+
 
     <!-- MARQUEE -->
     <div class="marquee" aria-hidden="true">
@@ -822,31 +1001,34 @@
           <h2>Curated essentials, four steps</h2>
           <p>Everything your routine needs — and deliberately nothing it doesn't.</p>
         </div>
-
         <div class="categories-grid animate-on-scroll delay-1">
           <a href="products.html?category=cleansers" class="category-card">
-            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1287&auto=format&fit=crop" alt="Cleansers">
+            <img src="assets/images/category-cleansers-with-box.jpg" alt="Glowly Cleansers" width="800" height="800"
+              loading="lazy">
             <div class="category-content">
               <h3 class="category-title">Cleansers</h3>
               <p><i class="ph ph-drop"></i> Balanced pH, never stripping</p>
             </div>
           </a>
           <a href="products.html?category=serums" class="category-card">
-            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop" alt="Serums">
+            <img src="assets/images/category-serums-with-box.jpg" alt="Glowly Serums" width="800" height="800"
+              loading="lazy">
             <div class="category-content">
               <h3 class="category-title">Serums</h3>
               <p><i class="ph ph-sparkle"></i> Targeted actives, honest %</p>
             </div>
           </a>
           <a href="products.html?category=moisturizers" class="category-card">
-            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=1353&auto=format&fit=crop" alt="Moisturizers">
+            <img src="assets/images/category-moisturizers-with-box.jpg" alt="Glowly Moisturizers" width="800"
+              height="800" loading="lazy">
             <div class="category-content">
               <h3 class="category-title">Moisturizers</h3>
               <p><i class="ph ph-cloud"></i> Barrier-first hydration</p>
             </div>
           </a>
           <a href="products.html?category=sunscreens" class="category-card">
-            <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=1288&auto=format&fit=crop" alt="Sunscreens">
+            <img src="assets/images/category-sunscreens-with-box.jpg" alt="Glowly Sunscreens" width="800" height="800"
+              loading="lazy">
             <div class="category-content">
               <h3 class="category-title">Sunscreens</h3>
               <p><i class="ph ph-sun"></i> No white cast, any tone</p>
@@ -873,7 +1055,6 @@
         </div>
       </div>
     </section>
-
     <!-- INGREDIENT HIGHLIGHTS -->
     <section>
       <div class="container">
@@ -886,8 +1067,8 @@
         <div class="ingredients-grid grid-3 animate-on-scroll delay-1">
           <div class="ingredient-item">
             <div class="ingredient-photo">
-              <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop"
-                   alt="Hydrating serum bottle" loading="lazy">
+              <img src="assets/images/ingredient-hyaluronic-acid.jpg" alt="Glowly Hyaluronic Acid serum bottle"
+                width="700" height="500" loading="lazy">
             </div>
             <div class="ingredient-body">
               <div class="ingredient-icon"><i class="ph ph-drop"></i></div>
@@ -899,8 +1080,8 @@
 
           <div class="ingredient-item">
             <div class="ingredient-photo">
-              <img src="https://images.unsplash.com/photo-1611077544679-05eb82b78a2e?q=80&w=1471&auto=format&fit=crop"
-                   alt="Niacinamide serum on a soft surface" loading="lazy">
+              <img src="assets/images/ingredient-niacinamide.jpg" alt="Glowly Niacinamide serum on a soft surface"
+                width="700" height="500" loading="lazy">
             </div>
             <div class="ingredient-body">
               <div class="ingredient-icon"><i class="ph ph-sparkle"></i></div>
@@ -912,13 +1093,14 @@
 
           <div class="ingredient-item">
             <div class="ingredient-photo">
-              <img src="https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?q=80&w=1287&auto=format&fit=crop"
-                   alt="Botanical skincare texture" loading="lazy">
+              <img src="assets/images/ingredient-centella-asiatica.jpg"
+                alt="Glowly Centella Asiatica botanical skincare" width="700" height="500" loading="lazy">
             </div>
             <div class="ingredient-body">
               <div class="ingredient-icon"><i class="ph ph-leaf"></i></div>
               <h4>Centella Asiatica</h4>
-              <p class="text-muted">Also known as Cica — a botanical extract that calms redness and soothes irritation.</p>
+              <p class="text-muted">Also known as Cica — a botanical extract that calms redness and soothes irritation.
+              </p>
               <span class="badge">Used at 2%</span>
             </div>
           </div>
@@ -937,8 +1119,8 @@
         <div class="routine-grid animate-on-scroll delay-1">
           <div class="routine-step">
             <div class="routine-photo">
-              <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1287&auto=format&fit=crop"
-                   alt="Gel cleanser" loading="lazy">
+              <img src="assets/images/routine-cleanse.jpg" alt="Glowly gel cleanser" width="700" height="700"
+                loading="lazy">
               <span class="step-num"></span>
             </div>
             <div class="routine-body">
@@ -949,8 +1131,8 @@
 
           <div class="routine-step">
             <div class="routine-photo">
-              <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop"
-                   alt="Treatment serum" loading="lazy">
+              <img src="assets/images/routine-treat.jpg" alt="Glowly treatment serum" width="700" height="700"
+                loading="lazy">
               <span class="step-num"></span>
             </div>
             <div class="routine-body">
@@ -961,8 +1143,8 @@
 
           <div class="routine-step">
             <div class="routine-photo">
-              <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=1353&auto=format&fit=crop"
-                   alt="Barrier repair cream" loading="lazy">
+              <img src="assets/images/routine-moisturize.jpg" alt="Glowly barrier repair cream" width="700" height="700"
+                loading="lazy">
               <span class="step-num"></span>
             </div>
             <div class="routine-body">
@@ -973,8 +1155,8 @@
 
           <div class="routine-step">
             <div class="routine-photo">
-              <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=1288&auto=format&fit=crop"
-                   alt="Daily sunscreen" loading="lazy">
+              <img src="assets/images/routine-protect.jpg" alt="Glowly daily sunscreen" width="700" height="700"
+                loading="lazy">
               <span class="step-num"></span>
             </div>
             <div class="routine-body">
@@ -985,7 +1167,6 @@
         </div>
       </div>
     </section>
-
     <!-- INTERACTIVE ROUTINE FINDER -->
     <section class="finder" id="routineFinder">
       <div class="container">
@@ -1000,19 +1181,27 @@
           <div class="finder-controls">
             <span class="finder-q">1 — Your skin type</span>
             <div class="choice-group">
-              <label class="choice"><input type="radio" name="rfSkin" value="oily"><span><i class="ph ph-drop"></i> Oily</span></label>
-              <label class="choice"><input type="radio" name="rfSkin" value="dry"><span><i class="ph ph-wind"></i> Dry</span></label>
-              <label class="choice"><input type="radio" name="rfSkin" value="combination" checked><span><i class="ph ph-circle-half"></i> Combination</span></label>
-              <label class="choice"><input type="radio" name="rfSkin" value="sensitive"><span><i class="ph ph-feather"></i> Sensitive</span></label>
-              <label class="choice"><input type="radio" name="rfSkin" value="normal"><span><i class="ph ph-smiley"></i> Normal</span></label>
+              <label class="choice"><input type="radio" name="rfSkin" value="oily"><span><i class="ph ph-drop"></i>
+                  Oily</span></label>
+              <label class="choice"><input type="radio" name="rfSkin" value="dry"><span><i class="ph ph-wind"></i>
+                  Dry</span></label>
+              <label class="choice"><input type="radio" name="rfSkin" value="combination" checked><span><i
+                    class="ph ph-circle-half"></i> Combination</span></label>
+              <label class="choice"><input type="radio" name="rfSkin" value="sensitive"><span><i
+                    class="ph ph-feather"></i> Sensitive</span></label>
+              <label class="choice"><input type="radio" name="rfSkin" value="normal"><span><i class="ph ph-smiley"></i>
+                  Normal</span></label>
             </div>
 
             <span class="finder-q">2 — Main concern</span>
             <div class="choice-group">
               <label class="choice"><input type="radio" name="rfConcern" value="acne"><span>Breakouts</span></label>
-              <label class="choice"><input type="radio" name="rfConcern" value="dryness" checked><span>Dryness</span></label>
-              <label class="choice"><input type="radio" name="rfConcern" value="oiliness"><span>Excess oil</span></label>
-              <label class="choice"><input type="radio" name="rfConcern" value="pigmentation"><span>Dark spots</span></label>
+              <label class="choice"><input type="radio" name="rfConcern" value="dryness"
+                  checked><span>Dryness</span></label>
+              <label class="choice"><input type="radio" name="rfConcern" value="oiliness"><span>Excess
+                  oil</span></label>
+              <label class="choice"><input type="radio" name="rfConcern" value="pigmentation"><span>Dark
+                  spots</span></label>
               <label class="choice"><input type="radio" name="rfConcern" value="redness"><span>Redness</span></label>
               <label class="choice"><input type="radio" name="rfConcern" value="dullness"><span>Dullness</span></label>
             </div>
@@ -1028,7 +1217,8 @@
 
             <div class="routine-result" id="routineResult"></div>
 
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-top: var(--space-4);">
+            <div
+              style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-top: var(--space-4);">
               <a href="products.html" class="btn btn-primary" id="routineShopLink">
                 Shop this routine
               </a>
@@ -1051,20 +1241,22 @@
         <div class="testimonial-grid grid-3 animate-on-scroll delay-1">
           <div class="testimonial-card">
             <div class="stars">
-              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
             </div>
-            <blockquote>"My skin has never felt softer. The transparency about ingredients gave me the confidence to try it."</blockquote>
+            <blockquote>"My skin has never felt softer. The transparency about ingredients gave me the confidence to try
+              it."</blockquote>
             <div class="testimonial-product">
               <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=1287&auto=format&fit=crop"
-                   alt="Dewy Hydrating Serum" loading="lazy">
+                alt="Dewy Hydrating Serum" loading="lazy">
               <div>
                 <span class="tp-label">Using</span>
                 <span class="tp-name">Dewy Hydrating Serum</span>
               </div>
             </div>
             <div class="reviewer">
-              <img class="reviewer-avatar" src="https://randomuser.me/api/portraits/women/65.jpg"
-                   alt="Sarah J." loading="lazy" width="48" height="48">
+              <img class="reviewer-avatar" src="assets/images/reviewer-sarah.jpg" alt="Sarah J." loading="lazy"
+                width="48" height="48">
               <div>
                 <p>Sarah J.</p>
                 <small>Combination skin · 4 months in</small>
@@ -1074,20 +1266,22 @@
 
           <div class="testimonial-card">
             <div class="stars">
-              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
             </div>
-            <blockquote>"The barrier cream is incredible. It feels light but hydrates perfectly all day long."</blockquote>
+            <blockquote>"The barrier cream is incredible. It feels light but hydrates perfectly all day long."
+            </blockquote>
             <div class="testimonial-product">
               <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?q=80&w=1353&auto=format&fit=crop"
-                   alt="Barrier Repair Cream" loading="lazy">
+                alt="Barrier Repair Cream" loading="lazy">
               <div>
                 <span class="tp-label">Using</span>
                 <span class="tp-name">Barrier Repair Cream</span>
               </div>
             </div>
             <div class="reviewer">
-              <img class="reviewer-avatar" src="https://randomuser.me/api/portraits/women/44.jpg"
-                   alt="Elena M." loading="lazy" width="48" height="48">
+              <img class="reviewer-avatar" src="assets/images/reviewer-elena.jpg" alt="Elena M." loading="lazy"
+                width="48" height="48">
               <div>
                 <p>Elena M.</p>
                 <small>Dry skin · 7 months in</small>
@@ -1097,20 +1291,22 @@
 
           <div class="testimonial-card">
             <div class="stars">
-              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
             </div>
-            <blockquote>"Finally, products that don't irritate my sensitive skin — and a label I can actually read."</blockquote>
+            <blockquote>"Finally, products that don't irritate my sensitive skin — and a label I can actually read."
+            </blockquote>
             <div class="testimonial-product">
               <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1287&auto=format&fit=crop"
-                   alt="Oat Milk Cleansing Balm" loading="lazy">
+                alt="Oat Milk Cleansing Balm" loading="lazy">
               <div>
                 <span class="tp-label">Using</span>
                 <span class="tp-name">Oat Milk Cleansing Balm</span>
               </div>
             </div>
             <div class="reviewer">
-              <img class="reviewer-avatar" src="https://randomuser.me/api/portraits/women/28.jpg"
-                   alt="Chloe T." loading="lazy" width="48" height="48">
+              <img class="reviewer-avatar" src="assets/images/reviewer-chloe.jpg" alt="Chloe T." loading="lazy"
+                width="48" height="48">
               <div>
                 <p>Chloe T.</p>
                 <small>Sensitive skin · 1 year in</small>
@@ -1196,4 +1392,5 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/home.js"></script>
 </body>
+
 </html>
