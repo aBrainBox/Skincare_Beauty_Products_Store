@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glowly | The Glow Blog</title>
   <!-- Favicon: inline SVG, no extra request -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c47668'/><path d='M16 5.5c4.2 5.4 6.7 9 6.7 12.1a6.7 6.7 0 0 1-13.4 0C9.3 14.5 11.8 10.9 16 5.5z' fill='%23fdfbf7'/></svg>">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c47668'/><path d='M16 5.5c4.2 5.4 6.7 9 6.7 12.1a6.7 6.7 0 0 1-13.4 0C9.3 14.5 11.8 10.9 16 5.5z' fill='%23fdfbf7'/></svg>">
   <meta name="theme-color" content="#c47668">
   <meta name="description" content="Skincare tips, ingredient spotlights, and routines from the Glowly experts.">
 
@@ -147,7 +148,9 @@
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .faq-item:hover { border-color: var(--border-strong); }
+    .faq-item:hover {
+      border-color: var(--border-strong);
+    }
 
     .faq-item[open] {
       border-color: var(--color-accent-ring);
@@ -169,10 +172,17 @@
     }
 
     /* Hide the native disclosure triangle */
-    .faq-q::-webkit-details-marker { display: none; }
-    .faq-q::marker { content: ''; }
+    .faq-q::-webkit-details-marker {
+      display: none;
+    }
 
-    .faq-q:hover { color: var(--color-accent); }
+    .faq-q::marker {
+      content: '';
+    }
+
+    .faq-q:hover {
+      color: var(--color-accent);
+    }
 
     .faq-icon {
       flex-shrink: 0;
@@ -187,7 +197,9 @@
       transition: transform 0.35s var(--ease-out);
     }
 
-    .faq-item[open] .faq-icon { transform: rotate(180deg); }
+    .faq-item[open] .faq-icon {
+      transform: rotate(180deg);
+    }
 
     .faq-a {
       padding: 0 var(--space-3) var(--space-3);
@@ -197,15 +209,26 @@
       animation: faqReveal 0.35s var(--ease-out);
     }
 
-    .faq-a p + p { margin-top: var(--space-2); }
+    .faq-a p+p {
+      margin-top: var(--space-2);
+    }
 
     @keyframes faqReveal {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .faq-a { animation: none; }
+      .faq-a {
+        animation: none;
+      }
     }
   </style>
 </head>
@@ -216,7 +239,7 @@
   <header>
     <div class="container">
       <nav class="navbar">
-        <a href="index.html" class="logo">Glowly.</a>
+        <a href="index.html" class="logo"><img src="assets/images/glowly-logo.svg" alt="Glowly" width="219" height="80"></a>
         <ul class="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="home2.html" class="nav-link">Home 2</a></li>
@@ -239,7 +262,7 @@
   <div class="drawer-overlay"></div>
   <div class="drawer">
     <div class="drawer-header">
-      <div class="logo">Glowly.</div>
+      <div class="logo"><img src="assets/images/glowly-logo.svg" alt="Glowly" width="219" height="80"></div>
       <button class="drawer-close" aria-label="Close Menu"><i class="ph ph-x"></i></button>
     </div>
     <div class="drawer-links">
@@ -433,7 +456,7 @@
             </summary>
             <div class="faq-a">
               <p>Please do. Send it through the <a href="contact.html" class="text-accent">contact
-                form</a> and an advisor will reply directly — usually within two working days.
+                  form</a> and an advisor will reply directly — usually within two working days.
                 The questions we get asked most often become the next articles.</p>
             </div>
           </details>
@@ -448,38 +471,53 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="index.html" class="logo" style="margin-bottom: var(--space-2); display: inline-block;">Glowly.</a>
-          <p class="text-muted" style="max-width: 300px;">Soft, safe, and transparent skincare designed to bring out
-            your natural, radiant glow.</p>
+          <a href="index.html" class="logo" style="margin-bottom: var(--space-2);"><img src="assets/images/glowly-logo.svg" alt="Glowly" width="219" height="80"></a>
+          <p class="text-muted" style="max-width: 300px;">
+            Soft, safe, and transparent skincare designed to bring out your natural, radiant glow.
+          </p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" aria-label="TikTok"><i class="ph ph-tiktok-logo"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+            <a href="contact.html" aria-label="Email"><i class="ph ph-envelope-simple"></i></a>
+          </div>
         </div>
+
         <div class="footer-col">
           <h4>Shop</h4>
           <div class="footer-links">
             <a href="products.html">All Products</a>
-            <a href="products.html">Cleansers</a>
-            <a href="products.html">Serums</a>
+            <a href="products.html?category=cleansers">Cleansers</a>
+            <a href="products.html?category=serums">Serums</a>
+            <a href="products.html?category=moisturizers">Moisturizers</a>
+            <a href="products.html?category=sunscreens">Sunscreens</a>
           </div>
         </div>
+
         <div class="footer-col">
           <h4>Discover</h4>
           <div class="footer-links">
             <a href="about.html">Our Story</a>
             <a href="blog.html">The Glow Blog</a>
-            <a href="contact.html">Skin Consultation</a>
+            <a href="products.html#consultation">Skin Consultation</a>
+            <a href="about.html">Ingredients Glossary</a>
           </div>
         </div>
+
         <div class="footer-col">
-          <h4>Connect</h4>
+          <h4>Support</h4>
           <div class="footer-links">
-            <a href="#"><i class="ph ph-instagram-logo"></i>Instagram</a>
-            <a href="#"><i class="ph ph-tiktok-logo"></i>TikTok</a>
-            <a href="#"><i class="ph ph-pinterest-logo"></i>Pinterest</a>
-            <a href="contact.html"><i class="ph ph-envelope-simple"></i>Contact Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="contact.html">Shipping &amp; Returns</a>
+            <a href="login.html">Your Account</a>
+            <a href="register.html">Create Account</a>
           </div>
         </div>
       </div>
+
       <div class="footer-bottom">
         <p>&copy; 2026 Glowly. All rights reserved.</p>
+        <p>Made with care for every skin type.</p>
       </div>
     </div>
   </footer>

@@ -85,6 +85,9 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --max-width: 1240px;
 
+  /* One value drives the logo everywhere — header, drawer, footer, auth */
+  --logo-height: 46px;
+
   /* Tells the browser to paint native widgets — the open <select> popup,
      date pickers, default scrollbars — in the matching scheme. */
   color-scheme: light;
@@ -530,18 +533,24 @@ header.scrolled {
 }
 
 .logo {
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
-  font-weight: 500;
-  color: var(--text-main);
-  letter-spacing: -0.03em;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   flex-shrink: 0;
+  line-height: 0;
 }
 
-.logo:hover { color: var(--color-accent); }
+.logo img,
+.auth-logo img {
+  height: var(--logo-height);
+  width: auto;
+  display: block;
+}
+
+/* The mark is a fixed terracotta; lift it slightly on the dark background */
+[data-theme="dark"] .logo img,
+[data-theme="dark"] .auth-logo img {
+  filter: brightness(1.2) saturate(0.95);
+}
 
 /* Nav links sit inside a soft glass pill */
 .nav-links {

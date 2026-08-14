@@ -41,26 +41,19 @@
 }
 
 /* ---- Brand + headings ---- */
+/* Sizing comes from --logo-height in style.css so it matches the
+   header and footer marks exactly. */
 .auth-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   margin-bottom: var(--space-4);
-  color: var(--color-accent);
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  line-height: 0;
 }
 
-.auth-logo i { font-size: 1.5rem; }
-.auth-logo:hover { color: var(--color-accent-hover); }
-
 .auth-title {
-  font-size: clamp(1.8rem, 5.5vw, 2.5rem);
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
   text-transform: uppercase;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
   margin-bottom: var(--space-1);
 }
 

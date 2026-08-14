@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Glowly | Home 2</title>
   <!-- Favicon: inline SVG, no extra request -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c47668'/><path d='M16 5.5c4.2 5.4 6.7 9 6.7 12.1a6.7 6.7 0 0 1-13.4 0C9.3 14.5 11.8 10.9 16 5.5z' fill='%23fdfbf7'/></svg>">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23c47668'/><path d='M16 5.5c4.2 5.4 6.7 9 6.7 12.1a6.7 6.7 0 0 1-13.4 0C9.3 14.5 11.8 10.9 16 5.5z' fill='%23fdfbf7'/></svg>">
   <meta name="theme-color" content="#c47668">
   <meta name="description"
     content="Glowly is a premium skincare & beauty products store focusing on soft, radiant, and skin-first ingredients.">
@@ -45,7 +46,9 @@
       background: var(--bg-primary);
     }
 
-    .hero-split-text .lead { margin-inline: auto; }
+    .hero-split-text .lead {
+      margin-inline: auto;
+    }
 
     .hero-split-actions {
       display: flex;
@@ -178,8 +181,13 @@
     }
 
     /* Hovering the stack fans the two photos apart… */
-    .banner-img-stack:hover img:first-child { transform: translate(-10px, -10px); }
-    .banner-img-stack:hover img:last-child { transform: translate(10px, 10px); }
+    .banner-img-stack:hover img:first-child {
+      transform: translate(-10px, -10px);
+    }
+
+    .banner-img-stack:hover img:last-child {
+      transform: translate(10px, 10px);
+    }
 
     /* …and the one under the cursor lifts to the front. */
     .banner-img-stack img:hover {
@@ -200,9 +208,13 @@
       border-block: 1px solid var(--border-color);
     }
 
-    .cta-section .eyebrow { justify-content: center; }
+    .cta-section .eyebrow {
+      justify-content: center;
+    }
 
-    .cta-section h2 { margin-bottom: var(--space-2); }
+    .cta-section h2 {
+      margin-bottom: var(--space-2);
+    }
 
     .cta-section .lead {
       max-width: 560px;
@@ -821,6 +833,7 @@
     }
 
     @media (max-width: 900px) {
+
       /* Stack the hero, image below the copy */
       .hero-split-text,
       .hero-split-img {
@@ -833,6 +846,7 @@
     }
 
     @media (max-width: 560px) {
+
       /* Badge steps out of the photo so it stops hiding the product */
       .hero-img-badge {
         position: static;
@@ -874,6 +888,7 @@
        vs "Talk to an advisor"), so without flex-basis 0 they size to content
        and end up mismatched once they start wrapping. */
     @media (max-width: 560px) {
+
       .hero-split-actions,
       .cta-actions {
         flex-wrap: nowrap;
@@ -897,7 +912,7 @@
   <header>
     <div class="container">
       <nav class="navbar">
-        <a href="index.html" class="logo">Glowly.</a>
+        <a href="index.html" class="logo"><img src="assets/images/glowly-logo.svg" alt="Glowly" width="219" height="80"></a>
 
         <ul class="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
@@ -929,7 +944,7 @@
   <div class="drawer-overlay"></div>
   <div class="drawer">
     <div class="drawer-header">
-      <div class="logo">Glowly.</div>
+      <div class="logo"><img src="assets/images/glowly-logo.svg" alt="Glowly" width="219" height="80"></div>
       <button class="drawer-close" aria-label="Close Menu">
         <i class="ph ph-x"></i>
       </button>
@@ -1182,20 +1197,26 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="index.html" class="logo" style="margin-bottom: var(--space-2); display: inline-block;">Glowly.</a>
+          <a href="index.html" class="logo" style="margin-bottom: var(--space-2);"><img src="assets/images/glowly-logo.svg" alt="Glowly" width="219" height="80"></a>
           <p class="text-muted" style="max-width: 300px;">
             Soft, safe, and transparent skincare designed to bring out your natural, radiant glow.
           </p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" aria-label="TikTok"><i class="ph ph-tiktok-logo"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="ph ph-pinterest-logo"></i></a>
+            <a href="contact.html" aria-label="Email"><i class="ph ph-envelope-simple"></i></a>
+          </div>
         </div>
 
         <div class="footer-col">
           <h4>Shop</h4>
           <div class="footer-links">
             <a href="products.html">All Products</a>
-            <a href="products.html">Cleansers</a>
-            <a href="products.html">Serums</a>
-            <a href="products.html">Moisturizers</a>
-            <a href="products.html">Sunscreens</a>
+            <a href="products.html?category=cleansers">Cleansers</a>
+            <a href="products.html?category=serums">Serums</a>
+            <a href="products.html?category=moisturizers">Moisturizers</a>
+            <a href="products.html?category=sunscreens">Sunscreens</a>
           </div>
         </div>
 
@@ -1204,24 +1225,25 @@
           <div class="footer-links">
             <a href="about.html">Our Story</a>
             <a href="blog.html">The Glow Blog</a>
-            <a href="contact.html">Skin Consultation</a>
-            <a href="#">Ingredients Glossary</a>
+            <a href="products.html#consultation">Skin Consultation</a>
+            <a href="about.html">Ingredients Glossary</a>
           </div>
         </div>
 
         <div class="footer-col">
-          <h4>Connect</h4>
+          <h4>Support</h4>
           <div class="footer-links">
-            <a href="#"><i class="ph ph-instagram-logo"></i>Instagram</a>
-            <a href="#"><i class="ph ph-tiktok-logo"></i>TikTok</a>
-            <a href="#"><i class="ph ph-pinterest-logo"></i>Pinterest</a>
-            <a href="contact.html"><i class="ph ph-envelope-simple"></i>Contact Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="contact.html">Shipping &amp; Returns</a>
+            <a href="login.html">Your Account</a>
+            <a href="register.html">Create Account</a>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
         <p>&copy; 2026 Glowly. All rights reserved.</p>
+        <p>Made with care for every skin type.</p>
       </div>
     </div>
   </footer>
