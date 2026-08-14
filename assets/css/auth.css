@@ -239,17 +239,6 @@
 .auth-links a { color: var(--color-accent); }
 .auth-links a:hover { text-decoration: underline; }
 
-.auth-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: var(--space-3);
-  font-size: 0.85rem;
-  color: var(--text-faint);
-}
-
-.auth-back:hover { color: var(--color-accent); }
-
 @media (max-width: 480px) {
   .auth-body {
     padding: calc(var(--space-2) + 38px + var(--space-2)) var(--space-2) var(--space-4);

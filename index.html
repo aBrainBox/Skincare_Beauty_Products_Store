@@ -838,6 +838,29 @@
         padding: var(--space-6) var(--space-3);
         border-radius: var(--radius-lg);
       }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 320px;
+        margin-inline: auto;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero-trust {
+        flex-direction: column;
+        align-items: flex-start;
+        width: fit-content;
+        margin-inline: auto;
+        gap: var(--space-2);
+        padding-top: var(--space-4);
+      }
     }
   </style>
 </head>
@@ -1231,7 +1254,7 @@
     </section>
 
     <!-- TESTIMONIALS -->
-    <section style="padding-top: 0;">
+    <section>
       <div class="container">
         <div class="section-title animate-on-scroll">
           <span class="eyebrow">Skin journeys</span>

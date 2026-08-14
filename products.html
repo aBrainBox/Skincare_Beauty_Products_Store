@@ -151,14 +151,13 @@
       margin-top: 2px;
     }
 
-    /* --- Toolbar --- */
+    /* --- Toolbar ---
+       Sits at the top of the catalogue and scrolls away with it, at every
+       width. Pinning it kept the search row and chips hovering over the
+       whole grid down to the last product, which crowded the cards. */
     .toolbar {
-      position: sticky;
-      top: 84px;
-      z-index: 40;
-      background: var(--glass-bg);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      position: static;
+      background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
       padding: var(--space-3);
@@ -707,12 +706,6 @@
 
     /* --- Responsive --- */
     @media (max-width: 1024px) {
-
-      /* The toolbar is too tall to pin under the fixed header on small screens. */
-      .toolbar {
-        position: static;
-      }
-
       .category-rail {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -724,6 +717,19 @@
       .consult-wrap {
         grid-template-columns: 1fr;
         gap: var(--space-5);
+      }
+    }
+
+    /* Between 641px and 768px the catalogue resolves to two columns, so an
+       odd-numbered result count leaves the last card alone on its row. Let
+       it span both tracks, then cap it back to one column's width so it
+       centres instead of hugging the left edge. Above 768px the grid runs
+       three or more columns and this must not apply. */
+    @media (min-width: 641px) and (max-width: 768px) {
+      .products-grid> :last-child:nth-child(odd) {
+        grid-column: span 2;
+        width: calc(50% - (var(--space-3) / 2));
+        justify-self: center;
       }
     }
 
@@ -750,6 +756,45 @@
         font-size: 0.8rem;
         padding: 8px 14px;
       }
+
+      .category-tabs {
+        flex-wrap: wrap;
+        background: transparent;
+        padding: 0;
+        gap: 8px;
+        overflow-x: visible;
+      }
+
+      .category-tab {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 8px 16px;
+      }
+
+      .category-tab.active {
+        background: var(--color-accent);
+        background-image: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
+        color: #fff;
+        border-color: transparent;
+        box-shadow: var(--shadow-glow);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-stats {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 280px;
+        margin-inline: auto;
+        gap: 8px;
+      }
+
+      .hero-stat {
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+        box-sizing: border-box;
+      }
     }
   </style>
 </head>
@@ -760,7 +805,8 @@
   <header>
     <div class="container">
       <nav class="navbar">
-        <a href="index.html" class="logo"><img src="assets/images/glowly-logo.svg" alt="Glowly" width="219" height="80"></a>
+        <a href="index.html" class="logo"><img src="assets/images/glowly-logo.svg" alt="Glowly" width="219"
+            height="80"></a>
 
         <ul class="nav-links">
           <li><a href="index.html" class="nav-link">Home</a></li>
@@ -823,7 +869,10 @@
   <main>
 
     <!-- HERO -->
-    <div class="products-hero">
+    <div class="products-hero page-hero-photo">
+      <div class="page-hero-media" aria-hidden="true">
+        <img src="assets/images/hero-products-collection.jpg" alt="">
+      </div>
       <div class="container">
         <span class="eyebrow">The full collection</span>
         <h1>Skincare you can<br><span class="text-gradient">read the label on</span></h1>
@@ -1050,6 +1099,10 @@
               </div>
               <div class="consult-point"><i class="ph ph-check-circle"></i> Ingredient conflicts flagged before you
                 layer them</div>
+              <div class="consult-point"><i class="ph ph-check-circle"></i> Tailored suggestions based on your specific
+                skin type and goals</div>
+              <div class="consult-point"><i class="ph ph-check-circle"></i> Free follow-ups to adjust your routine as
+                your skin adapts</div>
               <div class="consult-point"><i class="ph ph-check-circle"></i> A reply within two working days, no
                 obligation</div>
             </div>
@@ -1181,7 +1234,8 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="index.html" class="logo" style="margin-bottom: var(--space-2);"><img src="assets/images/glowly-logo.svg" alt="Glowly" width="219" height="80"></a>
+          <a href="index.html" class="logo" style="margin-bottom: var(--space-2);"><img
+              src="assets/images/glowly-logo.svg" alt="Glowly" width="219" height="80"></a>
           <p class="text-muted" style="max-width: 300px;">
             Soft, safe, and transparent skincare designed to bring out your natural, radiant glow.
           </p>
